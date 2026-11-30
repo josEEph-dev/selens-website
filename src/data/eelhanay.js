@@ -1,0 +1,504 @@
+export const EELHANAY_EVENT = {
+  slug: 'eelhanay',
+  name: 'EElhanay',
+  tagline: 'Sparking Connections and Wiring the EE-Youths Together',
+  status: 'ongoing',
+  academicYear: '2026-2027',
+  dates: 'December 1–3, 2026',
+  mainVenue: 'H-Court, Mindanao State University - General Santos',
+  recognitionDate: '3rd day of December, 2026',
+  recognitionVenue: 'OSLA Grounds, Mindanao State University - General Santos',
+  citationBody:
+    'in recognition of your outstanding teamwork, competitive spirit, and excellence throughout the event held on December 1-3, 2026 at the H-Court, Mindanao State University - General Santos.',
+  givenLine:
+    'Given this 3rd day of December at the OSLA Grounds, Mindanao State University-General Santos.',
+  fullRecognitionQuote:
+    'EElhanay: Sparking Connections and Wiring the EE-Youths Together in recognition of your outstanding teamwork, competitive spirit, and excellence throughout the event held on December 1-3, 2026 at the H-Court, Mindanao State University - General Santos. Given this 3rd day of December at the OSLA Grounds, Mindanao State University-General Santos.',
+  pillars: [
+    {
+      title: 'Teamwork',
+      description:
+        'Uniting Electrical Engineering students across year levels into four cross-batch squads that strategize, collaborate, and build lasting connections.',
+    },
+    {
+      title: 'Competitive spirit',
+      description:
+        'Bringing energy, sportsmanship, and healthy departmental rivalry across three full days of events at the H-Court.',
+    },
+    {
+      title: 'Excellence',
+      description:
+        'Celebrating the dedication, grit, and collective achievements of EE-Youths culminating in recognition at the OSLA Grounds.',
+    },
+  ],
+  schedule: [
+    {
+      step: '01',
+      label: 'December 1–3, 2026',
+      title: 'Main Event Days',
+      venue: 'H-Court, MSU - General Santos',
+      detail:
+        'Three days of squad-based competitions, departmental fellowship, and EE-Youth team challenges.',
+    },
+    {
+      step: '02',
+      label: 'December 3, 2026',
+      title: 'Culmination & Recognition',
+      venue: 'OSLA Grounds, MSU - General Santos',
+      detail:
+        'Formal recognition honoring teamwork, competitive spirit, and excellence across all participating squads.',
+    },
+  ],
+}
+
+const RAW_TEAMS = [
+  {
+    id: 'bela-xeah',
+    name: 'TEAM BELA - XEAH',
+    displayName: 'Team Bela – Xeah',
+    leaders: ['Bela', 'Xeah'],
+    accent: '#FFD100',
+    accentInk: '#121315',
+    badgeClass: 'bg-[#FFD100] text-[#121315]',
+    rawMembers: [
+      'Jonathan Buyser Cabansay',
+      'Louie Daniel T. Llamera',
+      'Cian Carlo Villamor',
+      'John Rovic C. Delos Reyes',
+      'Earl Chester C. Manares',
+      'Jan Dave Azucena',
+      'Cawasa, Mitchiku B.',
+      'Jad Tristan G. Agravante',
+      'Vaughn Xyril B. Araza',
+      'Lady Cithrine D. Agustin',
+      'Kristian Anthony A. Tabutol',
+      'Reignheart Kim M. Abellera',
+      'DAGSAN, AVRILYN M.',
+      'Jeo Micheal Carollo',
+      'Angelo A. Villadar',
+      'Reign Heart A. Necesario',
+      'Aljan M. Cabido',
+      'Elmer N. Andraque',
+      'Corrine Ashley T. Barrios',
+      'Rayver Edison Anel Joring',
+      'Jhasper Gabriel L. Maramara',
+      'Princess Ryn Magaluyan Angon',
+      'Grant Gem T. Gerona',
+      'Julliana Estrebilla',
+      'Marc Herwin A. Cagas',
+      'Danica Dela Rosa',
+      'Joshua Caleb G. Pagalan',
+      'Kit E. Duat',
+      'Marianne Hope Plateros',
+      'Kristoffer D. Estaño',
+      'Paul Vincent Laiz',
+      'Lyka Marielle Sayson',
+      'Viance Elmer E. Madres',
+      'ZHOHART R. QLID',
+      'Arwen Ahmedalla H. Eribal',
+      'Jovanie M. Donaire Jr.',
+      'Jerwin Jaudines',
+      'Sal Vincent P. Eurolfan',
+      'Helen Mae Nablea Potestad',
+      'Sunshine S. Felongco',
+      'Tisara, Arlen Donn M.',
+      'Redge Jewell E Radin',
+      'Rex Brian Romeo',
+      'Krystal Shane M. Gampal',
+      'PATRICK FONZY P. DELANTAR',
+      'Michael Jarre L. Santillan',
+      'Dan Jodie Batac',
+      'Jonas A. Nono',
+      'Decebrelle Marny O. Alaba',
+      'Jezreel P. Cagas',
+      'John Berg B. Satago',
+      'Bridgette Ducay',
+    ],
+  },
+  {
+    id: 'jeo-ivan',
+    name: 'TEAM JEO - IVAN',
+    displayName: 'Team Jeo – Ivan',
+    leaders: ['Jeo', 'Ivan'],
+    accent: '#2563EB',
+    accentInk: '#FFFFFF',
+    badgeClass: 'bg-[#2563EB] text-white',
+    rawMembers: [
+      'Brent Ezekiel J. Magsano',
+      'Charles Ivan Estrella',
+      'Alejado, Renz Van Listher L.',
+      'Fritz Winzel B. Mantil',
+      'Lance C. Cerbas',
+      'Kim Joshua V. Olaer',
+      'Fatma Hayssa S. Manalocon',
+      'Charles Rulete',
+      'Gian Rey D. Granada',
+      'Althea Marisse D. Lamoste',
+      'Joshua John T. Dela Cruz',
+      'Addy Miguel D Demetillo',
+      'Isidore john o. Dalapo',
+      'Nurvin D. Sakkam',
+      'JAKE II D. GRAPANI',
+      'John Gabriel D. Sales',
+      'Fritz Samuel D. Buday',
+      'Justine Dive Lauron',
+      'Gelbolingo, Renz E.',
+      'Rico II F. Gable',
+      'Vhon Denver T. Perla',
+      'Aike Steve P. Manayaga',
+      'JAKE LAWRENCE AMBING',
+      'Jhesse Lou G. Delgado',
+      'FG San Juan',
+      'Rae Austin S. Alcular',
+      'Clyde Raven J. Chiva',
+      'LHIAM VILLANUEVA',
+      'Jasper E. Lucero',
+      'Zedrick John F. Losegro',
+      'John Martin Makig-angay Cane',
+      'ANGELOU M. LOZANO',
+      'Whyndyl I. Cabaron',
+      'JOHN ANDRAE GUIQUIN',
+      'Ricardo II D Melody',
+      'Charlene Marie Labajo',
+      'Christian Jay M. Cambalon',
+      'Frances Erl Onggo',
+      'Blessy Grace A. Punay',
+      'Arjelyn Acain',
+      'Kenneth Laurence M. Talaban',
+      'Krizan Rey Famindalan',
+      'Denzel Jade B. Caluyong',
+      'Gil Sumanduran',
+      'Briar Rose A. Estrebilla',
+      'Denmark S. Prejoles',
+      'Emmanuel O. Telen',
+      'Andrei S. Vega',
+      'Arch Joshua L De Juan',
+      'Christian Oliver L. Mozo',
+      'John Kenneth Bernardo',
+    ],
+  },
+  {
+    id: 'raheel-justine',
+    name: 'TEAM RAHEEL - JUSTINE',
+    displayName: 'Team Raheel – Justine',
+    leaders: ['Raheel', 'Justine'],
+    accent: '#0F766E',
+    accentInk: '#FFFFFF',
+    badgeClass: 'bg-[#0F766E] text-white',
+    rawMembers: [
+      'Ausa, Froilan Jose T',
+      'Menardo C. Ramos',
+      'Alhea C. Eripol',
+      'Cedric James V. Samson',
+      'MICO ANGELO FERNANDEZ',
+      'Lance Albert J. Borromeo',
+      'Eliezer Anthony K. Lagman',
+      'Aldrin G. Sadang',
+      'Misael N. Saturos Jr.',
+      'Mikael Kristoff B. Millevo',
+      'Howard D. Principe',
+      'Ezra Deyniel P. Discuatan',
+      'Gonzales, Jestonie Ahley',
+      'Remus Cedrik T. Saraom',
+      'Jemrex D. Sibal',
+      'Jezrael Cabigas Tayone',
+      'Shezzer Althea Todlas',
+      'Princess Al Thiea P. Dagandal',
+      'Verallo, Hericka Augustha T.',
+      'Tatel, Marianeth T.',
+      'Geroche, Allan Paul T.',
+      'Chaunley Marx A. Solinap',
+      'Juliane Deocades',
+      'Segaya, Von',
+      'Adrienne Jane A. Elba',
+      'Rheniel B. Manceras',
+      'Gerold M. Samulde',
+      'Christine Sophia Beauty A. Hernandez',
+      'Gevan Leo Rivera',
+      'HENGELBERT LUMACANG',
+      'Al-Harthy D. Gampong',
+      'Kent Bryle Bayog',
+      'LIBASA, MG ARNAN L',
+      'Yves Joy P. Salazar',
+      'Rajaint Parilla',
+      'Asuncion, Renz A.',
+      'Riel Lance S. Piodos',
+      'Miguel Troy R. Ranan',
+      'Gilean Yoginnee Maboloc',
+      'Harold Jim A. Ricaplaza',
+      'Kyle Ramzil Villafranca',
+      'Michael Bulaer',
+      'Emman Adal',
+      'Jhon Alex N. Maceda',
+      'Althea Dwyane C. Gatinao',
+      'Vincent J. Santiago',
+      'Juleyanne Grace L. Lemery',
+      'Kate Angela I. Demaisip',
+      'Licayan, Jinzimey S.',
+      'Faith Nicole B. Santarin',
+      'Kurth Calimpon',
+    ],
+  },
+  {
+    id: 'gehlee-jay',
+    name: 'TEAM GEHLEE - JAY',
+    displayName: 'Team Gehlee – Jay',
+    leaders: ['Gehlee', 'Jay'],
+    accent: '#C2410C',
+    accentInk: '#FFFFFF',
+    badgeClass: 'bg-[#C2410C] text-white',
+    rawMembers: [
+      'Jovan Dave M. Sionosa',
+      'Wesley Ashton D. Tuloy',
+      'Ruthgrace Baguio',
+      'Miole Cyrus Portien',
+      'Arvyn S. Deduque',
+      'Leonna Jayden G. Arnaiz',
+      'Lanz Ivan S. Jumawan',
+      'Jezrylle Joyce S. Calusay',
+      'Ryveen Ardriann Durac',
+      'Trisha Mariquit',
+      'Jay Lloyd C. Jorca',
+      'Ellie Khaya Russel P. Pesario',
+      'Geoffrey Dacumos',
+      'Vann Ashley G. Suico',
+      'Braza, Joen Paulo A.',
+      'John Rexter E. Santander',
+      'Erich Claire Melchomo',
+      'Jann Carlo Jeminez',
+      'John Benedict B Recto',
+      'Joshua R. Maata',
+      'Rinelyn G. Yabut',
+      'John Paul Marapao',
+      'Jansam Clent T Gregorio',
+      'Leo James Podador',
+      'JASPER KURT A. VIRGINIA',
+      'Ronan Kent B Cartagena',
+      'KAYE REANN FARHANNAH A. SPADILLA',
+      'Jemar E. Cangrejo',
+      'Clark Justine F. Aaron',
+      'Aadjiello Miguel D. Barrion',
+      'Cent Drixel Torzar',
+      'Jyshelle Jamm C. Jotajot',
+      'CHRISTIAN HERO F. SOLOCAAA',
+      'Matt Daniel C. Malinao',
+      'Rajaint Parilla',
+      'Ricardo II D Melody',
+      'Angela Marie D. Viernes',
+      'khristina montilla',
+      'John Victor Garcia',
+      'Jojie Adrian J. Ansa',
+      'klien vincent flores',
+      'Kerven Jay B. Ensaray',
+      'Justin Rengel',
+      'PATRICK JAMES M. LAGANG',
+      'Adrian Dave Hagoriles Focbit',
+      'Richelle Mae A. Tauro',
+      'Nashty Psalm M. Norca',
+      'James Birchard S. Lamosao',
+      'Jeszie Hanne B. Almeron',
+      'JELYN V. SUMAGAYSAY',
+      'Ralph Lawrence S. Dimaya',
+    ],
+  },
+]
+
+const UPPERCASE_TOKENS = new Set(['II', 'III', 'IV', 'FG', 'MG'])
+const SUFFIX_TOKENS = new Map([
+  ['jr', 'Jr.'],
+  ['jr.', 'Jr.'],
+  ['sr', 'Sr.'],
+  ['sr.', 'Sr.'],
+])
+
+function formatWordToken(token, forceTitleCase) {
+  const trimmed = token.trim()
+  if (!trimmed) return ''
+
+  const upper = trimmed.toUpperCase()
+  if (UPPERCASE_TOKENS.has(upper)) return upper
+
+  const lower = trimmed.toLowerCase()
+  if (SUFFIX_TOKENS.has(lower)) return SUFFIX_TOKENS.get(lower)
+
+  // Single-letter middle initial (with or without trailing period)
+  if (/^[a-zA-Z]\.?$/.test(trimmed)) {
+    return `${upper.replace(/\.$/, '')}.`
+  }
+
+  // Hyphenated names (e.g., Al-Harthy, Makig-angay)
+  if (trimmed.includes('-')) {
+    return trimmed
+      .split('-')
+      .map((part, idx) => {
+        if (!forceTitleCase && part !== part.toUpperCase() && part !== part.toLowerCase()) {
+          return part
+        }
+        // Keep second part lowercase only if original had explicit mixed case like Makig-angay
+        if (!forceTitleCase && idx > 0 && part === part.toLowerCase()) {
+          return part
+        }
+        return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()
+      })
+      .join('-')
+  }
+
+  // Preserve intentional mixed casing when input isn't ALL CAPS or all lowercase
+  if (!forceTitleCase && trimmed !== upper && trimmed !== lower) {
+    return trimmed
+  }
+
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1).toLowerCase()
+}
+
+/**
+ * Formats a raw roster name cleanly into "First M. Last" display style while
+ * preserving spelling, diacritics, Roman numerals, and initials.
+ */
+export function formatMemberName(rawName) {
+  const cleaned = String(rawName || '').trim().replace(/\s+/g, ' ')
+  if (!cleaned) return ''
+
+  let ordered = cleaned
+  if (cleaned.includes(',')) {
+    const [lastPart, ...restParts] = cleaned.split(',')
+    const firstAndMiddle = restParts.join(' ').trim()
+    const surname = lastPart.trim()
+    if (firstAndMiddle && surname) {
+      ordered = `${firstAndMiddle} ${surname}`
+    }
+  }
+
+  const lettersOnly = ordered.replace(/[^a-zA-Z\u00C0-\u024F]/g, '')
+  const isAllCaps = lettersOnly.length > 0 && lettersOnly === lettersOnly.toUpperCase()
+  const isAllLower = lettersOnly.length > 0 && lettersOnly === lettersOnly.toLowerCase()
+  const forceTitleCase = isAllCaps || isAllLower
+
+  return ordered
+    .split(' ')
+    .filter(Boolean)
+    .map((token) => formatWordToken(token, forceTitleCase))
+    .join(' ')
+}
+
+/**
+ * Accent-insensitive, punctuation-insensitive normalization for searching & matching.
+ */
+export function normalizeRosterSearch(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[.,-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function slugifyMemberId(teamId, displayName, index) {
+  const base = normalizeRosterSearch(displayName)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return `${teamId}-${base || index + 1}`
+}
+
+export const EELHANAY_TEAMS = RAW_TEAMS.map((team) => {
+  const members = team.rawMembers.map((rawName, index) => {
+    const displayName = formatMemberName(rawName)
+    const searchKey = normalizeRosterSearch(`${displayName} ${rawName} ${team.name} ${team.displayName}`)
+    return {
+      id: slugifyMemberId(team.id, displayName, index),
+      rosterNumber: index + 1,
+      rawName,
+      displayName,
+      normalizedName: normalizeRosterSearch(displayName),
+      searchKey,
+      teamId: team.id,
+      teamName: team.name,
+      teamDisplayName: team.displayName,
+      teamLeaders: team.leaders,
+      teamAccent: team.accent,
+    }
+  })
+
+  return {
+    id: team.id,
+    name: team.name,
+    displayName: team.displayName,
+    leaders: team.leaders,
+    accent: team.accent,
+    accentInk: team.accentInk,
+    badgeClass: team.badgeClass,
+    memberCount: members.length,
+    members,
+  }
+})
+
+export const ALL_EELHANAY_MEMBERS = EELHANAY_TEAMS.flatMap((team) => team.members)
+
+export const EELHANAY_STATS = {
+  teamCount: EELHANAY_TEAMS.length,
+  totalRosterEntries: ALL_EELHANAY_MEMBERS.length,
+  uniqueParticipants: new Set(ALL_EELHANAY_MEMBERS.map((m) => m.normalizedName)).size,
+}
+
+/**
+ * Filters roster members by multi-word query (every token must appear somewhere
+ * in the member's normalized name, raw name, or team name).
+ */
+export function searchEelhanayMembers(query, teamId = 'all') {
+  const normalizedQuery = normalizeRosterSearch(query)
+  const tokens = normalizedQuery ? normalizedQuery.split(' ') : []
+
+  return ALL_EELHANAY_MEMBERS.filter((member) => {
+    if (teamId !== 'all' && member.teamId !== teamId) return false
+    if (tokens.length === 0) return true
+    return tokens.every((token) => member.searchKey.includes(token))
+  })
+}
+
+function stripMiddleInitials(normalizedName) {
+  return normalizedName
+    .split(' ')
+    .filter((token) => token.length > 1)
+    .join(' ')
+}
+
+/**
+ * Finds matching EElhanay roster entries for a signed-in SELENS Student Portal user.
+ * Matches full name (with or without middle initial) or first name + surname tokens.
+ */
+export function findRosterMatchesForProfile(profile, user) {
+  const fullName =
+    profile?.full_name || user?.user_metadata?.full_name || ''
+  const firstName =
+    profile?.first_name || user?.user_metadata?.first_name || ''
+  const surname =
+    profile?.surname || user?.user_metadata?.surname || ''
+
+  const normFull = normalizeRosterSearch(fullName)
+  const normFullNoMi = stripMiddleInitials(normFull)
+  const normFirst = normalizeRosterSearch(firstName)
+  const normSurname = normalizeRosterSearch(surname)
+
+  if (!normFull && !(normFirst && normSurname)) return []
+
+  return ALL_EELHANAY_MEMBERS.filter((member) => {
+    const target = member.normalizedName
+    const targetNoMi = stripMiddleInitials(target)
+
+    if (normFull && (target === normFull || targetNoMi === normFull || targetNoMi === normFullNoMi)) {
+      return true
+    }
+
+    if (normFirst && normSurname) {
+      const targetTokens = target.split(' ')
+      const firstTokens = normFirst.split(' ')
+      const surnameTokens = normSurname.split(' ')
+      const hasFirst = firstTokens.every((t) => targetTokens.includes(t))
+      const hasSurname = surnameTokens.every((t) => targetTokens.includes(t))
+      if (hasFirst && hasSurname) return true
+    }
+
+    return false
+  })
+}

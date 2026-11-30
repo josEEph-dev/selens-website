@@ -186,11 +186,11 @@ export default function AdminProjects() {
                 <div className="m-field sm:col-span-2">
                   <label className="m-field__label">Project / App Link URL</label>
                   <input
-                    type="url"
+                    type="text"
                     value={editingItem.link_url || ''}
                     onChange={(e) => setEditingItem({ ...editingItem, link_url: e.target.value })}
                     className="m-field__control"
-                    placeholder="https://... (GitHub Pages, Vercel, or external web app URL)"
+                    placeholder="https://... or internal path like /portal/eelhanay"
                   />
                 </div>
                 <div className="sm:col-span-2 rounded-[16px] border border-[#cdd0d4] bg-[#e7e8ea]/60 p-4 sm:p-5 space-y-4">

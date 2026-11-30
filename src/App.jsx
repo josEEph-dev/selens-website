@@ -13,6 +13,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import People from './pages/People'
 import Projects from './pages/Projects'
+import Eelhanay from './pages/Eelhanay'
 import News from './pages/News'
 import NewsDetail from './pages/NewsDetail'
 import Accomplishments from './pages/Accomplishments'
@@ -88,6 +89,8 @@ export default function App() {
               <Route path="/about" element={<About />} />
               <Route path="/people" element={<People />} />
               <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/eelhanay" element={<Eelhanay />} />
+              <Route path="/eelhanay" element={<Eelhanay />} />
               <Route path="/news" element={<News />} />
               <Route path="/news/student-activities" element={<News initialCategory="student_activities" />} />
               <Route path="/news/:slug" element={<NewsDetail />} />
@@ -107,6 +110,7 @@ export default function App() {
               <Route path="/portal/signin" element={<PortalSignIn />} />
               <Route path="/portal/forgot" element={<PortalForgot />} />
               <Route path="/portal/reset" element={<PortalReset />} />
+              <Route path="/portal/eelhanay" element={<Eelhanay />} />
               <Route path="/portal/teechpoints" element={<PortalComingSoon />} />
               <Route path="/portal/documents" element={<PortalComingSoon />} />
 

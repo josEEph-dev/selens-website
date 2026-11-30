@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
 import { PageHeader } from '../components/SharedUI'
 import { ImageFrame, Reveal } from '../components/ui'
@@ -234,17 +234,29 @@ export default function Projects() {
 
                   {safeLink && (
                     <div className="pt-2">
-                      <a
-                        href={safeLink.href}
-                        target={safeLink.external ? '_blank' : undefined}
-                        rel={safeLink.external ? 'noopener noreferrer' : undefined}
-                        className="m-btn-2 m-btn-2--mist"
-                      >
-                        <span className="m-btn-2__label">{ctaLabel}</span>
-                        <span className="m-btn-2__icon" aria-hidden="true">
-                          <ArrowUpRight className="w-4 h-4" />
-                        </span>
-                      </a>
+                      {safeLink.external ? (
+                        <a
+                          href={safeLink.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="m-btn-2 m-btn-2--mist"
+                        >
+                          <span className="m-btn-2__label">{ctaLabel}</span>
+                          <span className="m-btn-2__icon" aria-hidden="true">
+                            <ArrowUpRight className="w-4 h-4" />
+                          </span>
+                        </a>
+                      ) : (
+                        <Link
+                          to={safeLink.href}
+                          className="m-btn-2 m-btn-2--mist"
+                        >
+                          <span className="m-btn-2__label">{ctaLabel}</span>
+                          <span className="m-btn-2__icon" aria-hidden="true">
+                            <ArrowUpRight className="w-4 h-4" />
+                          </span>
+                        </Link>
+                      )}
                     </div>
                   )}
                 </div>

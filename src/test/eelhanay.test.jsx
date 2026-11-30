@@ -1,0 +1,122 @@
+import { describe, it, expect, vi } from 'vitest'
+import { render, screen, fireEvent, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import {
+  EELHANAY_EVENT,
+  EELHANAY_TEAMS,
+  EELHANAY_STATS,
+  formatMemberName,
+  searchEelhanayMembers,
+  findRosterMatchesForProfile,
+} from '../data/eelhanay'
+import Eelhanay from '../pages/Eelhanay'
+
+vi.mock('../context/useAuth', () => ({
+  useAuth: () => ({
+    user: {
+      id: 'user-1',
+      email: 'ellie.pesario@msugensan.edu.ph',
+      user_metadata: { full_name: 'Ellie Khaya Russel P. Pesario' },
+    },
+    profile: {
+      full_name: 'Ellie Khaya Russel P. Pesario',
+      first_name: 'Ellie Khaya Russel',
+      surname: 'Pesario',
+    },
+    loading: false,
+    isOfficer: false,
+  }),
+}))
+
+describe('EElhanay roster data and lookup helpers', () => {
+  it('contains all 4 official teams with exact roster counts totaling 205 entries', () => {
+    expect(EELHANAY_TEAMS.map((t) => [t.name, t.memberCount])).toEqual([
+      ['TEAM BELA - XEAH', 52],
+      ['TEAM JEO - IVAN', 51],
+      ['TEAM RAHEEL - JUSTINE', 51],
+      ['TEAM GEHLEE - JAY', 51],
+    ])
+    expect(EELHANAY_STATS.teamCount).toBe(4)
+    expect(EELHANAY_STATS.totalRosterEntries).toBe(205)
+  })
+
+  it('normalizes Last, First, ALL CAPS, lowercase, initials, and suffixes cleanly', () => {
+    expect(formatMemberName('Cawasa, Mitchiku B.')).toBe('Mitchiku B. Cawasa')
+    expect(formatMemberName('DAGSAN, AVRILYN M.')).toBe('Avrilyn M. Dagsan')
+    expect(formatMemberName('LIBASA, MG ARNAN L')).toBe('MG Arnan L. Libasa')
+    expect(formatMemberName('JAKE II D. GRAPANI')).toBe('Jake II D. Grapani')
+    expect(formatMemberName('FG San Juan')).toBe('FG San Juan')
+    expect(formatMemberName('khristina montilla')).toBe('Khristina Montilla')
+    expect(formatMemberName('Jovanie M. Donaire Jr.')).toBe('Jovanie M. Donaire Jr.')
+    expect(formatMemberName('Al-Harthy D. Gampong')).toBe('Al-Harthy D. Gampong')
+    expect(formatMemberName('Kristoffer D. Estaño')).toBe('Kristoffer D. Estaño')
+  })
+
+  it('supports accent-insensitive and raw-order search across teams', () => {
+    const estano = searchEelhanayMembers('estano')
+    expect(estano).toHaveLength(1)
+    expect(estano[0].displayName).toBe('Kristoffer D. Estaño')
+    expect(estano[0].teamId).toBe('bela-xeah')
+
+    const cawasa = searchEelhanayMembers('cawasa mitchiku')
+    expect(cawasa).toHaveLength(1)
+    expect(cawasa[0].displayName).toBe('Mitchiku B. Cawasa')
+
+    const parillaAll = searchEelhanayMembers('Rajaint Parilla')
+    expect(parillaAll).toHaveLength(2)
+
+    const parillaTeam = searchEelhanayMembers('Rajaint Parilla', 'raheel-justine')
+    expect(parillaTeam).toHaveLength(1)
+    expect(parillaTeam[0].teamId).toBe('raheel-justine')
+  })
+
+  it('matches signed-in Student Portal profile names with or without middle initials', () => {
+    const matchesWithMi = findRosterMatchesForProfile(
+      { full_name: 'Jonathan Buyser Cabansay' },
+      null
+    )
+    expect(matchesWithMi).toHaveLength(1)
+    expect(matchesWithMi[0].teamId).toBe('bela-xeah')
+
+    const matchesWithoutMi = findRosterMatchesForProfile(
+      { first_name: 'Brent Ezekiel', surname: 'Magsano' },
+      null
+    )
+    expect(matchesWithoutMi).toHaveLength(1)
+    expect(matchesWithoutMi[0].teamId).toBe('jeo-ivan')
+  })
+})
+
+describe('Eelhanay page UI', () => {
+  it('renders event details, auto-matched student banner, search, empty state, and recognition modal', () => {
+    render(
+      <MemoryRouter initialEntries={['/portal/eelhanay']}>
+        <Eelhanay />
+      </MemoryRouter>
+    )
+
+    expect(screen.getByRole('heading', { level: 1, name: /EElhanay/i })).toBeInTheDocument()
+    expect(screen.getByText(EELHANAY_EVENT.tagline)).toBeInTheDocument()
+    expect(screen.getByText(/Matched to your Student Portal account/i)).toBeInTheDocument()
+    expect(screen.getByText(/You're on Team Gehlee – Jay, Ellie Khaya Russel P. Pesario/i)).toBeInTheDocument()
+
+    const searchInput = screen.getByLabelText(/Find your name or squad/i)
+    fireEvent.change(searchInput, { target: { value: 'Dagsan' } })
+    expect(screen.getByRole('button', { name: /Avrilyn M. Dagsan/i })).toBeInTheDocument()
+
+    // Open personalized recognition modal
+    fireEvent.click(screen.getByRole('button', { name: /Avrilyn M. Dagsan/i }))
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toBeInTheDocument()
+    expect(within(dialog).getByText(/Official EElhanay Recognition Citation/i)).toBeInTheDocument()
+    expect(within(dialog).getByText(/Given this 3rd day of December at the OSLA Grounds/i)).toBeInTheDocument()
+
+    // Close modal
+    fireEvent.click(screen.getByRole('button', { name: /Close participant card/i }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+    // Empty state on unmatched query
+    fireEvent.change(searchInput, { target: { value: 'zzzz-no-such-student' } })
+    expect(screen.getByText(/No matching member found/i)).toBeInTheDocument()
+  })
+})
