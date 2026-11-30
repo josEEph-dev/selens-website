@@ -16,13 +16,13 @@ vi.mock('../context/useAuth', () => ({
   useAuth: () => ({
     user: {
       id: 'user-1',
-      email: 'ellie.pesario@msugensan.edu.ph',
-      user_metadata: { full_name: 'Ellie Khaya Russel P. Pesario' },
+      email: 'jonathan.cabansay@msugensan.edu.ph',
+      user_metadata: { full_name: 'Jonathan Buyser Cabansay' },
     },
     profile: {
-      full_name: 'Ellie Khaya Russel P. Pesario',
-      first_name: 'Ellie Khaya Russel',
-      surname: 'Pesario',
+      full_name: 'Jonathan Buyser Cabansay',
+      first_name: 'Jonathan Buyser',
+      surname: 'Cabansay',
     },
     loading: false,
     isOfficer: false,
@@ -30,15 +30,16 @@ vi.mock('../context/useAuth', () => ({
 }))
 
 describe('EElhanay roster data and lookup helpers', () => {
-  it('contains all 4 official teams with exact roster counts totaling 205 entries', () => {
+  it('contains all 4 official teams with exact roster counts totaling 202 unique entries', () => {
     expect(EELHANAY_TEAMS.map((t) => [t.name, t.portrayalLabel, t.memberCount])).toEqual([
-      ['TEAM BELA', 'Xeah as Bela', 52],
-      ['TEAM JEO', 'Ivan as Jeo', 51],
-      ['TEAM RAHEEL', 'Justine as Raheel', 51],
+      ['TEAM BELA', 'Xeah as Bela', 51],
+      ['TEAM JEO', 'Ivan as Jeo', 50],
+      ['TEAM RAHEEL', 'Justine as Raheel', 50],
       ['TEAM GEHLEE', 'Jay as Gehlee', 51],
     ])
     expect(EELHANAY_STATS.teamCount).toBe(4)
-    expect(EELHANAY_STATS.totalRosterEntries).toBe(205)
+    expect(EELHANAY_STATS.totalRosterEntries).toBe(202)
+    expect(EELHANAY_STATS.uniqueParticipants).toBe(202)
   })
 
   it('normalizes Last, First, ALL CAPS, lowercase, initials, and suffixes cleanly', () => {
@@ -64,11 +65,11 @@ describe('EElhanay roster data and lookup helpers', () => {
     expect(cawasa[0].displayName).toBe('Mitchiku B. Cawasa')
 
     const parillaAll = searchEelhanayMembers('Rajaint Parilla')
-    expect(parillaAll).toHaveLength(2)
+    expect(parillaAll).toHaveLength(1)
+    expect(parillaAll[0].teamId).toBe('gehlee-jay')
 
-    const parillaTeam = searchEelhanayMembers('Rajaint Parilla', 'raheel-justine')
-    expect(parillaTeam).toHaveLength(1)
-    expect(parillaTeam[0].teamId).toBe('raheel-justine')
+    const parillaOtherTeam = searchEelhanayMembers('Rajaint Parilla', 'raheel-justine')
+    expect(parillaOtherTeam).toHaveLength(0)
   })
 
   it('matches signed-in Student Portal profile names with or without middle initials', () => {
@@ -77,7 +78,7 @@ describe('EElhanay roster data and lookup helpers', () => {
       null
     )
     expect(matchesWithMi).toHaveLength(1)
-    expect(matchesWithMi[0].teamId).toBe('bela-xeah')
+    expect(matchesWithMi[0].teamId).toBe('gehlee-jay')
 
     const matchesWithoutMi = findRosterMatchesForProfile(
       { first_name: 'Brent Ezekiel', surname: 'Magsano' },
@@ -128,7 +129,7 @@ describe('Eelhanay page UI', () => {
     expect(screen.getByRole('heading', { level: 1, name: /EElhanay/i })).toBeInTheDocument()
     expect(screen.getByText(EELHANAY_EVENT.tagline)).toBeInTheDocument()
     expect(screen.getByText(/Matched to your Student Portal account/i)).toBeInTheDocument()
-    expect(screen.getByText(/You're on Team Gehlee, Ellie Khaya Russel P. Pesario/i)).toBeInTheDocument()
+    expect(screen.getByText(/You're on Team Gehlee, Jonathan Buyser Cabansay/i)).toBeInTheDocument()
     expect(screen.getAllByText(/Led by Jay as Gehlee/i).length).toBeGreaterThanOrEqual(1)
 
     const searchInput = screen.getByLabelText(/Find your name or squad/i)
