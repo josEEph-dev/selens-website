@@ -31,11 +31,11 @@ vi.mock('../context/useAuth', () => ({
 
 describe('EElhanay roster data and lookup helpers', () => {
   it('contains all 4 official teams with exact roster counts totaling 205 entries', () => {
-    expect(EELHANAY_TEAMS.map((t) => [t.name, t.memberCount])).toEqual([
-      ['TEAM BELA - XEAH', 52],
-      ['TEAM JEO - IVAN', 51],
-      ['TEAM RAHEEL - JUSTINE', 51],
-      ['TEAM GEHLEE - JAY', 51],
+    expect(EELHANAY_TEAMS.map((t) => [t.name, t.portrayalLabel, t.memberCount])).toEqual([
+      ['TEAM BELA', 'Xeah as Bela', 52],
+      ['TEAM JEO', 'Ivan as Jeo', 51],
+      ['TEAM RAHEEL', 'Justine as Raheel', 51],
+      ['TEAM GEHLEE', 'Jay as Gehlee', 51],
     ])
     expect(EELHANAY_STATS.teamCount).toBe(4)
     expect(EELHANAY_STATS.totalRosterEntries).toBe(205)
@@ -103,7 +103,7 @@ describe('Eelhanay page UI', () => {
 
     // Click a team filter button
     const filterGroup = screen.getByRole('group', { name: /Filter by team/i })
-    fireEvent.click(within(filterGroup).getByText('Team Jeo – Ivan'))
+    fireEvent.click(within(filterGroup).getByText('Team Jeo (Ivan)'))
     expect(scrollToSpy).not.toHaveBeenCalled()
 
     // Open and close a member recognition card
@@ -128,7 +128,8 @@ describe('Eelhanay page UI', () => {
     expect(screen.getByRole('heading', { level: 1, name: /EElhanay/i })).toBeInTheDocument()
     expect(screen.getByText(EELHANAY_EVENT.tagline)).toBeInTheDocument()
     expect(screen.getByText(/Matched to your Student Portal account/i)).toBeInTheDocument()
-    expect(screen.getByText(/You're on Team Gehlee – Jay, Ellie Khaya Russel P. Pesario/i)).toBeInTheDocument()
+    expect(screen.getByText(/You're on Team Gehlee, Ellie Khaya Russel P. Pesario/i)).toBeInTheDocument()
+    expect(screen.getAllByText(/Led by Jay as Gehlee/i).length).toBeGreaterThanOrEqual(1)
 
     const searchInput = screen.getByLabelText(/Find your name or squad/i)
     fireEvent.change(searchInput, { target: { value: 'Dagsan' } })

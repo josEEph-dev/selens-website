@@ -120,7 +120,7 @@ export default function TeamRosterExplorer({
                     style={{ backgroundColor: team.accent }}
                     aria-hidden="true"
                   />
-                  <span>{team.displayName}</span>
+                  <span>{team.displayName} ({team.leader})</span>
                 </button>
               ))}
             </div>
@@ -165,7 +165,7 @@ export default function TeamRosterExplorer({
                         isSelected ? 'text-[#a2a7ae]' : 'text-[#4d5158]'
                       }`}
                     >
-                      Leaders: {team.leaders.join(' & ')}
+                      {team.portrayalLabel}
                     </p>
                   </div>
                 </button>
@@ -227,7 +227,7 @@ export default function TeamRosterExplorer({
                       {team.name}
                     </h3>
                     <p className="m-text-6 text-[#4d5158]">
-                      Squad leaders: {team.leaders.join(' & ')}
+                      Led by {team.portrayalLabel}
                     </p>
                   </div>
                 </div>

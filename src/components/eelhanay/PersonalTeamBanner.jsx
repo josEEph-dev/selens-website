@@ -37,7 +37,7 @@ export default function PersonalTeamBanner({
           </h2>
 
           <p className="m-text-6 text-[#4d5158]">
-            Led by {primary.teamLeaders.join(' & ')} · Roster #{String(primary.rosterNumber).padStart(2, '0')}
+            Led by {primary.teamPortrayalLabel} · Roster #{String(primary.rosterNumber).padStart(2, '0')}
             {matches.length > 1
               ? ' · Note: Your name appears in more than one team list. Confirm with the organizers if needed.'
               : '.'}

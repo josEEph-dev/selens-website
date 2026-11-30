@@ -117,7 +117,7 @@ export default function MemberRecognitionModal({
             </h2>
 
             <p className="m-text-6 text-[#a2a7ae]">
-              Squad leaders: {team.leaders.join(' & ')}
+              Led by {team.portrayalLabel}
             </p>
           </div>
         </div>

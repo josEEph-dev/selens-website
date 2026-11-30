@@ -54,9 +54,11 @@ export const EELHANAY_EVENT = {
 const RAW_TEAMS = [
   {
     id: 'bela-xeah',
-    name: 'TEAM BELA - XEAH',
-    displayName: 'Team Bela – Xeah',
-    leaders: ['Bela', 'Xeah'],
+    name: 'TEAM BELA',
+    displayName: 'Team Bela',
+    persona: 'Bela',
+    leader: 'Xeah',
+    portrayalLabel: 'Xeah as Bela',
     accent: '#FFD100',
     accentInk: '#121315',
     badgeClass: 'bg-[#FFD100] text-[#121315]',
@@ -117,9 +119,11 @@ const RAW_TEAMS = [
   },
   {
     id: 'jeo-ivan',
-    name: 'TEAM JEO - IVAN',
-    displayName: 'Team Jeo – Ivan',
-    leaders: ['Jeo', 'Ivan'],
+    name: 'TEAM JEO',
+    displayName: 'Team Jeo',
+    persona: 'Jeo',
+    leader: 'Ivan',
+    portrayalLabel: 'Ivan as Jeo',
     accent: '#2563EB',
     accentInk: '#FFFFFF',
     badgeClass: 'bg-[#2563EB] text-white',
@@ -179,9 +183,11 @@ const RAW_TEAMS = [
   },
   {
     id: 'raheel-justine',
-    name: 'TEAM RAHEEL - JUSTINE',
-    displayName: 'Team Raheel – Justine',
-    leaders: ['Raheel', 'Justine'],
+    name: 'TEAM RAHEEL',
+    displayName: 'Team Raheel',
+    persona: 'Raheel',
+    leader: 'Justine',
+    portrayalLabel: 'Justine as Raheel',
     accent: '#0F766E',
     accentInk: '#FFFFFF',
     badgeClass: 'bg-[#0F766E] text-white',
@@ -241,9 +247,11 @@ const RAW_TEAMS = [
   },
   {
     id: 'gehlee-jay',
-    name: 'TEAM GEHLEE - JAY',
-    displayName: 'Team Gehlee – Jay',
-    leaders: ['Gehlee', 'Jay'],
+    name: 'TEAM GEHLEE',
+    displayName: 'Team Gehlee',
+    persona: 'Gehlee',
+    leader: 'Jay',
+    portrayalLabel: 'Jay as Gehlee',
     accent: '#C2410C',
     accentInk: '#FFFFFF',
     badgeClass: 'bg-[#C2410C] text-white',
@@ -404,7 +412,9 @@ export function slugifyMemberId(teamId, displayName, index) {
 export const EELHANAY_TEAMS = RAW_TEAMS.map((team) => {
   const members = team.rawMembers.map((rawName, index) => {
     const displayName = formatMemberName(rawName)
-    const searchKey = normalizeRosterSearch(`${displayName} ${rawName} ${team.name} ${team.displayName}`)
+    const searchKey = normalizeRosterSearch(
+      `${displayName} ${rawName} ${team.name} ${team.displayName} ${team.persona} ${team.leader} ${team.portrayalLabel}`
+    )
     return {
       id: slugifyMemberId(team.id, displayName, index),
       rosterNumber: index + 1,
@@ -415,7 +425,9 @@ export const EELHANAY_TEAMS = RAW_TEAMS.map((team) => {
       teamId: team.id,
       teamName: team.name,
       teamDisplayName: team.displayName,
-      teamLeaders: team.leaders,
+      teamPersona: team.persona,
+      teamLeader: team.leader,
+      teamPortrayalLabel: team.portrayalLabel,
       teamAccent: team.accent,
     }
   })
@@ -424,7 +436,9 @@ export const EELHANAY_TEAMS = RAW_TEAMS.map((team) => {
     id: team.id,
     name: team.name,
     displayName: team.displayName,
-    leaders: team.leaders,
+    persona: team.persona,
+    leader: team.leader,
+    portrayalLabel: team.portrayalLabel,
     accent: team.accent,
     accentInk: team.accentInk,
     badgeClass: team.badgeClass,
