@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
+import ScrollToTop from '../components/ScrollToTop'
 import {
   EELHANAY_EVENT,
   EELHANAY_TEAMS,
@@ -88,6 +89,35 @@ describe('EElhanay roster data and lookup helpers', () => {
 })
 
 describe('Eelhanay page UI', () => {
+  it('does not scroll to top when switching team filters or opening a member card', () => {
+    const scrollToSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+
+    render(
+      <MemoryRouter initialEntries={['/portal/eelhanay']}>
+        <ScrollToTop />
+        <Eelhanay />
+      </MemoryRouter>
+    )
+
+    scrollToSpy.mockClear()
+
+    // Click a team filter button
+    const filterGroup = screen.getByRole('group', { name: /Filter by team/i })
+    fireEvent.click(within(filterGroup).getByText('Team Jeo – Ivan'))
+    expect(scrollToSpy).not.toHaveBeenCalled()
+
+    // Open and close a member recognition card
+    fireEvent.click(screen.getByText('Brent Ezekiel J. Magsano'))
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toBeInTheDocument()
+    expect(scrollToSpy).not.toHaveBeenCalled()
+
+    fireEvent.click(within(dialog).getByLabelText(/Close participant card/i))
+    expect(scrollToSpy).not.toHaveBeenCalled()
+
+    scrollToSpy.mockRestore()
+  })
+
   it('renders event details, auto-matched student banner, search, empty state, and recognition modal', () => {
     render(
       <MemoryRouter initialEntries={['/portal/eelhanay']}>
