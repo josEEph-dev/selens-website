@@ -13,6 +13,9 @@ import TeamRosterExplorer from '../components/eelhanay/TeamRosterExplorer'
 import MemberRecognitionModal from '../components/eelhanay/MemberRecognitionModal'
 
 const VALID_TEAM_IDS = new Set(EELHANAY_TEAMS.map((t) => t.id))
+const LEGACY_TEAM_ID_ALIASES = {
+  'bela-xeah': 'bela-rodchael',
+}
 
 export default function Eelhanay() {
   const location = useLocation()
@@ -20,7 +23,8 @@ export default function Eelhanay() {
   const { user, profile } = useAuth()
   const searchInputRef = useRef(null)
 
-  const initialTeam = searchParams.get('team')
+  const rawInitialTeam = searchParams.get('team')
+  const initialTeam = LEGACY_TEAM_ID_ALIASES[rawInitialTeam] || rawInitialTeam
   const selectedTeamId =
     initialTeam && VALID_TEAM_IDS.has(initialTeam) ? initialTeam : 'all'
 

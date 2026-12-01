@@ -32,7 +32,7 @@ vi.mock('../context/useAuth', () => ({
 describe('EElhanay roster data and lookup helpers', () => {
   it('contains all 4 official teams with exact roster counts totaling 202 unique entries', () => {
     expect(EELHANAY_TEAMS.map((t) => [t.name, t.portrayalLabel, t.memberCount])).toEqual([
-      ['TEAM BELA', 'Xeah as Bela', 51],
+      ['TEAM BELA', 'Rodchael as Bela', 51],
       ['TEAM JEO', 'Ivan as Jeo', 50],
       ['TEAM RAHEEL', 'Justine as Raheel', 50],
       ['TEAM GEHLEE', 'Jay as Gehlee', 51],
@@ -58,7 +58,7 @@ describe('EElhanay roster data and lookup helpers', () => {
     const estano = searchEelhanayMembers('estano')
     expect(estano).toHaveLength(1)
     expect(estano[0].displayName).toBe('Kristoffer D. Estaño')
-    expect(estano[0].teamId).toBe('bela-xeah')
+    expect(estano[0].teamId).toBe('bela-rodchael')
 
     const cawasa = searchEelhanayMembers('cawasa mitchiku')
     expect(cawasa).toHaveLength(1)
