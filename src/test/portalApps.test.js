@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import {
+  buildPortalAuthUrl,
   buildPortalCards,
   getSafeAppHref,
+  getSafeReturnPath,
   slugifyProjectId,
   sortProjectsByPriority,
 } from '../lib/portalApps'
@@ -19,6 +21,16 @@ describe('portalApps helpers', () => {
     expect(getSafeAppHref('javascript:alert(1)')).toBeNull()
     expect(getSafeAppHref('//evil.example.com')).toBeNull()
     expect(getSafeAppHref('   ')).toBeNull()
+  })
+
+  it('sanitizes return paths and builds portal auth redirect URLs safely', () => {
+    expect(getSafeReturnPath('/portal/eelhanay')).toBe('/portal/eelhanay')
+    expect(getSafeReturnPath('https://evil.example.com')).toBe('/portal')
+    expect(getSafeReturnPath('//evil.example.com')).toBe('/portal')
+    expect(buildPortalAuthUrl('/portal/signup', '/portal/eelhanay')).toBe(
+      '/portal/signup?next=%2Fportal%2Feelhanay'
+    )
+    expect(buildPortalAuthUrl('/portal/signin', '/portal')).toBe('/portal/signin')
   })
 
   it('slugifies project names into anchor IDs', () => {

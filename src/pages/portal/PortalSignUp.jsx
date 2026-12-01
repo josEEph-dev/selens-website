@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../../context/useAuth'
 import { PageHeader } from '../../components/SharedUI'
+import { buildPortalAuthUrl, getSafeReturnPath } from '../../lib/portalApps'
 import { useNoIndex } from './useNoIndex'
 
 const SCHOOL_EMAIL_REGEX = /^[^@\s]+@msugensan\.edu\.ph$/i
@@ -27,6 +28,8 @@ export default function PortalSignUp() {
   useNoIndex()
   const { user, loading, signUp } = useAuth()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const returnPath = getSafeReturnPath(searchParams.get('next'), '/portal')
 
   const [surname, setSurname] = useState('')
   const [firstName, setFirstName] = useState('')
@@ -42,7 +45,7 @@ export default function PortalSignUp() {
   const [submitting, setSubmitting] = useState(false)
 
   if (!loading && user) {
-    return <Navigate to="/portal" replace />
+    return <Navigate to={returnPath} replace />
   }
 
   const previewFullName = buildCanonicalFullName(firstName, middleName, surname)
@@ -98,7 +101,7 @@ export default function PortalSignUp() {
       })
 
       if (data?.session) {
-        navigate('/portal', { replace: true })
+        navigate(returnPath, { replace: true })
       } else {
         setConfirmationMessage(
           'Check your @msugensan.edu.ph inbox to confirm your account. If you do not see it, check your spam folder.'
@@ -134,7 +137,7 @@ export default function PortalSignUp() {
               <div className="rounded-[14px] border-l-4 border-[#FFD100] bg-[#e7e8ea] px-4 py-4 m-text-6 text-[#121315]">
                 {confirmationMessage}
               </div>
-              <Link to="/portal/signin" className="m-btn">
+              <Link to={buildPortalAuthUrl('/portal/signin', returnPath)} className="m-btn">
                 <span className="m-btn__label">Go to Sign in</span>
               </Link>
             </div>
@@ -301,7 +304,7 @@ export default function PortalSignUp() {
               <p className="text-center m-text-6 text-[#4d5158] pt-1">
                 Already have an account?{' '}
                 <Link
-                  to="/portal/signin"
+                  to={buildPortalAuthUrl('/portal/signin', returnPath)}
                   className="m-link text-[#121315] font-medium"
                 >
                   Sign in

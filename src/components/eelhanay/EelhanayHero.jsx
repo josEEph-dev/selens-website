@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { Calendar, MapPin, Users, Award, ArrowLeft, Search } from 'lucide-react'
+import { Calendar, MapPin, Users, Award, ArrowLeft, Search, Lock } from 'lucide-react'
 import { EELHANAY_EVENT, EELHANAY_STATS } from '../../data/eelhanay'
 
-export default function EelhanayHero({ fromPortal = false, onJumpToSearch }) {
+export default function EelhanayHero({ fromPortal = false, isLocked = false, onJumpToSearch }) {
   const crumbs = fromPortal
     ? [
         { label: 'Home', href: '/' },
@@ -74,8 +74,17 @@ export default function EelhanayHero({ fromPortal = false, onJumpToSearch }) {
                   className="m-btn-2 m-btn-2--dark cursor-pointer"
                 >
                   <span className="m-btn-2__label">
-                    <Search className="w-4 h-4" aria-hidden="true" />
-                    <span>Find your team</span>
+                    {isLocked ? (
+                      <>
+                        <Lock className="w-4 h-4" aria-hidden="true" />
+                        <span>Unlock team rosters</span>
+                      </>
+                    ) : (
+                      <>
+                        <Search className="w-4 h-4" aria-hidden="true" />
+                        <span>Find your team</span>
+                      </>
+                    )}
                   </span>
                 </button>
                 <Link

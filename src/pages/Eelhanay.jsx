@@ -3,6 +3,7 @@ import { useLocation, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import {
   ALL_EELHANAY_MEMBERS,
+  EELHANAY_EVENT,
   EELHANAY_TEAMS,
   findRosterMatchesForProfile,
 } from '../data/eelhanay'
@@ -10,7 +11,9 @@ import EelhanayHero from '../components/eelhanay/EelhanayHero'
 import PersonalTeamBanner from '../components/eelhanay/PersonalTeamBanner'
 import EventOverviewSection from '../components/eelhanay/EventOverviewSection'
 import TeamRosterExplorer from '../components/eelhanay/TeamRosterExplorer'
+import LockedRosterTeaser from '../components/eelhanay/LockedRosterTeaser'
 import MemberRecognitionModal from '../components/eelhanay/MemberRecognitionModal'
+import AccountRequiredModal from '../components/AccountRequiredModal'
 
 const VALID_TEAM_IDS = new Set(EELHANAY_TEAMS.map((t) => t.id))
 const LEGACY_TEAM_ID_ALIASES = {
@@ -20,7 +23,7 @@ const LEGACY_TEAM_ID_ALIASES = {
 export default function Eelhanay() {
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
-  const { user, profile } = useAuth()
+  const { user, profile, loading: authLoading } = useAuth()
   const searchInputRef = useRef(null)
 
   const rawInitialTeam = searchParams.get('team')
@@ -31,13 +34,15 @@ export default function Eelhanay() {
   const memberParam = searchParams.get('member')
   const selectedMember = useMemo(
     () =>
-      memberParam
+      user && memberParam
         ? ALL_EELHANAY_MEMBERS.find((m) => m.id === memberParam) || null
         : null,
-    [memberParam]
+    [user, memberParam]
   )
 
   const [query, setQuery] = useState('')
+  const [dismissedGate, setDismissedGate] = useState(false)
+  const [gateContext, setGateContext] = useState(null)
 
   useEffect(() => {
     const prevTitle = document.title
@@ -56,6 +61,10 @@ export default function Eelhanay() {
     () => new Set(portalMatches.map((m) => m.id)),
     [portalMatches]
   )
+
+  const isLocked = !authLoading && !user
+  const isGateModalOpen = isLocked && (!dismissedGate || gateContext !== null)
+  const currentReturnPath = `${location.pathname}${location.search}`
 
   const fromPortal =
     location.pathname.startsWith('/portal') || Boolean(user)
@@ -89,7 +98,20 @@ export default function Eelhanay() {
     })
   }
 
+  const handleRequestUnlock = (label = EELHANAY_EVENT.name) => {
+    setGateContext(label)
+  }
+
+  const handleCloseGateModal = () => {
+    setDismissedGate(true)
+    setGateContext(null)
+  }
+
   const handleJumpToSearch = () => {
+    if (isLocked) {
+      handleRequestUnlock(EELHANAY_EVENT.name)
+      return
+    }
     const el = document.getElementById('team-rosters')
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -107,38 +129,70 @@ export default function Eelhanay() {
     }
   }
 
+  if (authLoading) {
+    return (
+      <div id="main-content" className="selens-paper-page flex min-h-[70vh] items-center justify-center pt-24">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#cdd0d4] border-t-[#121315]" />
+          <p className="m-text-6 text-[#4d5158]">Loading EElhanay...</p>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div id="main-content" className="selens-paper-page min-h-screen">
       <EelhanayHero
         fromPortal={fromPortal}
+        isLocked={isLocked}
         onJumpToSearch={handleJumpToSearch}
       />
 
-      <PersonalTeamBanner
-        matches={portalMatches}
-        onSelectTeam={handleJumpToTeam}
-        onOpenMemberCard={handleOpenMemberCard}
-      />
+      {user && (
+        <PersonalTeamBanner
+          matches={portalMatches}
+          onSelectTeam={handleJumpToTeam}
+          onOpenMemberCard={handleOpenMemberCard}
+        />
+      )}
 
       <EventOverviewSection
-        highlightedMember={selectedMember || portalMatches[0] || null}
+        highlightedMember={user ? selectedMember || portalMatches[0] || null : null}
         onOpenMemberCard={handleOpenMemberCard}
+        isLocked={isLocked}
+        onRequestUnlock={() => handleRequestUnlock(EELHANAY_EVENT.name)}
       />
 
-      <TeamRosterExplorer
-        searchInputRef={searchInputRef}
-        query={query}
-        onQueryChange={setQuery}
-        selectedTeamId={selectedTeamId}
-        onTeamChange={handleTeamChange}
-        onSelectMember={handleOpenMemberCard}
-        matchedMemberIds={matchedMemberIds}
-      />
+      {isLocked ? (
+        <LockedRosterTeaser
+          nextPath={currentReturnPath}
+          onRequestUnlock={handleRequestUnlock}
+        />
+      ) : (
+        <TeamRosterExplorer
+          searchInputRef={searchInputRef}
+          query={query}
+          onQueryChange={setQuery}
+          selectedTeamId={selectedTeamId}
+          onTeamChange={handleTeamChange}
+          onSelectMember={handleOpenMemberCard}
+          matchedMemberIds={matchedMemberIds}
+        />
+      )}
 
-      <MemberRecognitionModal
-        member={selectedMember}
-        onClose={handleCloseMemberCard}
-        onFilterToTeam={handleJumpToTeam}
+      {user && (
+        <MemberRecognitionModal
+          member={selectedMember}
+          onClose={handleCloseMemberCard}
+          onFilterToTeam={handleJumpToTeam}
+        />
+      )}
+
+      <AccountRequiredModal
+        isOpen={isGateModalOpen}
+        projectName={gateContext || EELHANAY_EVENT.name}
+        nextPath={currentReturnPath}
+        onClose={handleCloseGateModal}
       />
     </div>
   )

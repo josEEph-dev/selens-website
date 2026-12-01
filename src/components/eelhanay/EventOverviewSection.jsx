@@ -1,7 +1,12 @@
 import { Award, Calendar, MapPin } from 'lucide-react'
 import { EELHANAY_EVENT } from '../../data/eelhanay'
 
-export default function EventOverviewSection({ highlightedMember, onOpenMemberCard }) {
+export default function EventOverviewSection({
+  highlightedMember,
+  onOpenMemberCard,
+  isLocked = false,
+  onRequestUnlock,
+}) {
   return (
     <section className="selens-container py-8 sm:py-12" aria-labelledby="eelhanay-about-heading">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
@@ -122,9 +127,19 @@ export default function EventOverviewSection({ highlightedMember, onOpenMemberCa
 
           <div className="pt-5 border-t border-white/14 space-y-3">
             <p className="m-text-6 text-[#a2a7ae]">
-              Select any participant from the team rosters below to open their personalized squad card and shareable link.
+              {isLocked
+                ? 'Create a SELENS Student Portal account or sign in to unlock all 4 team rosters and preview your personalized squad recognition card.'
+                : 'Select any participant from the team rosters below to open their personalized squad card and shareable link.'}
             </p>
-            {highlightedMember && (
+            {isLocked && onRequestUnlock ? (
+              <button
+                type="button"
+                onClick={onRequestUnlock}
+                className="m-btn-2 m-btn-2--dark cursor-pointer"
+              >
+                <span className="m-btn-2__label">Unlock full access</span>
+              </button>
+            ) : highlightedMember ? (
               <button
                 type="button"
                 onClick={() => onOpenMemberCard(highlightedMember)}
@@ -132,7 +147,7 @@ export default function EventOverviewSection({ highlightedMember, onOpenMemberCa
               >
                 <span className="m-btn-2__label">Open full recognition card</span>
               </button>
-            )}
+            ) : null}
           </div>
         </aside>
       </div>

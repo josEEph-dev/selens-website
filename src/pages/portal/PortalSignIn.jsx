@@ -1,14 +1,17 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../../context/useAuth'
 import { PageHeader } from '../../components/SharedUI'
+import { buildPortalAuthUrl, getSafeReturnPath } from '../../lib/portalApps'
 import { useNoIndex } from './useNoIndex'
 
 export default function PortalSignIn() {
   useNoIndex()
   const { user, loading, signIn } = useAuth()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const returnPath = getSafeReturnPath(searchParams.get('next'), '/portal')
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -17,7 +20,7 @@ export default function PortalSignIn() {
   const [submitting, setSubmitting] = useState(false)
 
   if (!loading && user) {
-    return <Navigate to="/portal" replace />
+    return <Navigate to={returnPath} replace />
   }
 
   const handleSubmit = async (e) => {
@@ -33,7 +36,7 @@ export default function PortalSignIn() {
     setSubmitting(true)
     try {
       await signIn(cleanEmail, password)
-      navigate('/portal', { replace: true })
+      navigate(returnPath, { replace: true })
     } catch {
       setError('Invalid email or password.')
     } finally {
@@ -124,7 +127,7 @@ export default function PortalSignIn() {
             <p className="text-center m-text-6 text-[#4d5158] pt-1">
               Need a student account?{' '}
               <Link
-                to="/portal/signup"
+                to={buildPortalAuthUrl('/portal/signup', returnPath)}
                 className="m-link text-[#121315] font-medium"
               >
                 Create account

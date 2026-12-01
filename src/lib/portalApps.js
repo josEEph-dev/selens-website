@@ -27,6 +27,20 @@ export function slugifyProjectId(name) {
     .replace(/^-+|-+$/g, '')
 }
 
+export function getSafeReturnPath(rawPath, fallback = '/portal') {
+  const trimmed = (rawPath || '').trim()
+  if (!trimmed || !trimmed.startsWith('/') || trimmed.startsWith('//')) {
+    return fallback
+  }
+  return trimmed
+}
+
+export function buildPortalAuthUrl(basePath, nextPath) {
+  const safeNext = getSafeReturnPath(nextPath, '')
+  if (!safeNext || safeNext === '/portal') return basePath
+  return `${basePath}?next=${encodeURIComponent(safeNext)}`
+}
+
 export function getSafeAppHref(rawUrl) {
   const trimmed = (rawUrl || '').trim()
   if (!trimmed) return null

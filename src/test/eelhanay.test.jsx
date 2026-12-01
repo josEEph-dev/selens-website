@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import ScrollToTop from '../components/ScrollToTop'
@@ -11,23 +11,29 @@ import {
   findRosterMatchesForProfile,
 } from '../data/eelhanay'
 import Eelhanay from '../pages/Eelhanay'
+import * as UseAuthModule from '../context/useAuth'
 
-vi.mock('../context/useAuth', () => ({
-  useAuth: () => ({
-    user: {
-      id: 'user-1',
-      email: 'jonathan.cabansay@msugensan.edu.ph',
-      user_metadata: { full_name: 'Jonathan Buyser Cabansay' },
-    },
-    profile: {
-      full_name: 'Jonathan Buyser Cabansay',
-      first_name: 'Jonathan Buyser',
-      surname: 'Cabansay',
-    },
-    loading: false,
-    isOfficer: false,
-  }),
-}))
+const SIGNED_IN_AUTH = {
+  user: {
+    id: 'user-1',
+    email: 'jonathan.cabansay@msugensan.edu.ph',
+    user_metadata: { full_name: 'Jonathan Buyser Cabansay' },
+  },
+  profile: {
+    full_name: 'Jonathan Buyser Cabansay',
+    first_name: 'Jonathan Buyser',
+    surname: 'Cabansay',
+  },
+  loading: false,
+  isOfficer: false,
+}
+
+const SIGNED_OUT_AUTH = {
+  user: null,
+  profile: null,
+  loading: false,
+  isOfficer: false,
+}
 
 describe('EElhanay roster data and lookup helpers', () => {
   it('contains all 4 official teams with exact roster counts totaling 202 unique entries', () => {
@@ -90,6 +96,43 @@ describe('EElhanay roster data and lookup helpers', () => {
 })
 
 describe('Eelhanay page UI', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks()
+    vi.spyOn(UseAuthModule, 'useAuth').mockReturnValue(SIGNED_IN_AUTH)
+  })
+
+  it('shows only overview teaser and account-required popup when signed out', () => {
+    vi.spyOn(UseAuthModule, 'useAuth').mockReturnValue(SIGNED_OUT_AUTH)
+
+    render(
+      <MemoryRouter initialEntries={['/portal/eelhanay']}>
+        <Eelhanay />
+      </MemoryRouter>
+    )
+
+    // Popup prompts account creation right away
+    const dialog = screen.getByRole('dialog')
+    expect(
+      within(dialog).getByText(/To fully view or unlock, kindly create an account/i)
+    ).toBeInTheDocument()
+    expect(within(dialog).getByRole('link', { name: /Create account/i })).toHaveAttribute(
+      'href',
+      '/portal/signup?next=%2Fportal%2Feelhanay'
+    )
+
+    // Full member roster is not exposed in DOM for guests
+    expect(screen.queryByText('Jonathan Buyser Cabansay')).not.toBeInTheDocument()
+    expect(screen.queryByText('Louie Daniel T. Llamera')).not.toBeInTheDocument()
+
+    // Dismiss popup to view teaser, then click a locked squad teaser to reopen
+    fireEvent.click(within(dialog).getByRole('button', { name: /View teaser only/i }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByText(/What EElhanay is all about/i)).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /TEAM BELA/i }))
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+  })
+
   it('does not scroll to top when switching team filters or opening a member card', () => {
     const scrollToSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
 
