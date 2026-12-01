@@ -7,7 +7,7 @@ import YearSelector from '../components/YearSelector'
 import CommitteeFilter from '../components/CommitteeFilter'
 import { ArrowUpRight, Archive } from 'lucide-react'
 import { CURRENT_ACADEMIC_YEAR, matchesCommitteeFilter, formatCommitteeLabel } from '../lib/config'
-import { getSafeAppHref, slugifyProjectId } from '../lib/portalApps'
+import { getSafeAppHref, slugifyProjectId, sortProjectsByPriority } from '../lib/portalApps'
 
 export default function Projects() {
   const location = useLocation()
@@ -53,7 +53,7 @@ export default function Projects() {
       try {
         let query = supabase
           .from('projects')
-          .select('id, name, description, status, cover_image_url, link_url, academic_year, committee, show_in_portal')
+          .select('id, name, description, status, cover_image_url, link_url, academic_year, committee, show_in_portal, portal_order, created_at')
           .order('created_at', { ascending: false })
 
         if (selectedYear) {
@@ -93,9 +93,10 @@ export default function Projects() {
   }, [loading, location.hash])
 
   const filteredProjects = useMemo(() => {
-    return projects.filter((item) =>
+    const matching = projects.filter((item) =>
       matchesCommitteeFilter(item.committee, selectedGroup, selectedCommittee)
     )
+    return sortProjectsByPriority(matching)
   }, [projects, selectedGroup, selectedCommittee])
 
   const isArchive = selectedYear !== CURRENT_ACADEMIC_YEAR

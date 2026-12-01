@@ -46,19 +46,50 @@ export function getSafeAppHref(rawUrl) {
   }
 }
 
+export function getProjectPriorityRank(item) {
+  const status = (item?.status || 'ongoing').toLowerCase()
+  const hasLink = Boolean(getSafeAppHref(item?.link_url))
+  const isLive = hasLink && status !== 'upcoming'
+
+  if (isLive && status !== 'completed') return 0
+  if (isLive && status === 'completed') return 1
+  if (status === 'ongoing' || status === 'active') return 2
+  if (status === 'upcoming') return 3
+  return 4
+}
+
+export function sortProjectsByPriority(projects = []) {
+  return [...(projects || [])].sort((a, b) => {
+    const rankDiff = getProjectPriorityRank(a) - getProjectPriorityRank(b)
+    if (rankDiff !== 0) return rankDiff
+
+    const aPortalOrder = a?.show_in_portal ? Number(a.portal_order) || 0 : Number.POSITIVE_INFINITY
+    const bPortalOrder = b?.show_in_portal ? Number(b.portal_order) || 0 : Number.POSITIVE_INFINITY
+    if (aPortalOrder !== bPortalOrder) return aPortalOrder - bPortalOrder
+
+    return new Date(b?.created_at || 0).getTime() - new Date(a?.created_at || 0).getTime()
+  })
+}
+
 function toPortalCard(item) {
+  const status = (item.status || 'ongoing').toLowerCase()
   const linkInfo = getSafeAppHref(item.link_url)
-  const isLive = Boolean(linkInfo) && item.status !== 'upcoming'
+  const isLive = Boolean(linkInfo) && status !== 'upcoming'
+  const isOngoing = !isLive && (status === 'ongoing' || status === 'active')
 
   return {
     id: item.id,
     title: item.name || item.title || 'SELENS App',
     description: item.description || '',
-    status: item.status || 'ongoing',
+    status,
     href: isLive ? linkInfo.href : null,
     external: isLive ? linkInfo.external : false,
     isLive,
-    badge: isLive ? 'Live' : 'Coming soon',
+    badge: isLive ? 'Live' : isOngoing ? 'Ongoing' : 'Coming soon',
+    _rank: getProjectPriorityRank(item),
+    _portalOrder: item.portal_order !== undefined && item.portal_order !== null
+      ? Number(item.portal_order) || 0
+      : Number.POSITIVE_INFINITY,
   }
 }
 
@@ -96,8 +127,24 @@ export function buildPortalCards(portalProjects = []) {
     merged.push(toPortalCard(project))
   })
 
-  return merged.map((card, index) => ({
-    ...card,
-    num: String(index + 1).padStart(2, '0'),
-  }))
+  return merged
+    .map((card, originalIndex) => ({ card, originalIndex }))
+    .sort((a, b) => {
+      const rankDiff = a.card._rank - b.card._rank
+      if (rankDiff !== 0) return rankDiff
+
+      const orderDiff = a.card._portalOrder - b.card._portalOrder
+      if (orderDiff !== 0 && Number.isFinite(orderDiff)) return orderDiff
+
+      return a.originalIndex - b.originalIndex
+    })
+    .map(({ card }, index) => {
+      const { _rank, _portalOrder, ...publicCard } = card
+      void _rank
+      void _portalOrder
+      return {
+        ...publicCard,
+        num: String(index + 1).padStart(2, '0'),
+      }
+    })
 }

@@ -18,7 +18,9 @@ function PortalCardContent({ item }) {
             className={`px-3 py-1 rounded-full text-xs font-medium shrink-0 ${
               item.isLive
                 ? 'bg-[#FFD100] text-[#121315]'
-                : 'bg-[#121315] text-[#FFD100]'
+                : item.badge === 'Ongoing'
+                  ? 'bg-[#e7e8ea] text-[#121315]'
+                  : 'bg-[#121315] text-[#FFD100]'
             }`}
           >
             {item.badge}
