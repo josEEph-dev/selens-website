@@ -63,7 +63,10 @@ export default function MemberRecognitionModal({
         className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-white text-[#121315] m-shadow"
       >
         {/* Top Dark Identity Band */}
-        <div className="bg-[#121315] text-white p-6 sm:p-8 space-y-5">
+        <div
+          style={{ borderTopColor: team.accent }}
+          className="bg-[#121315] text-white p-6 sm:p-8 space-y-5 border-t-4"
+        >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <img
@@ -101,11 +104,11 @@ export default function MemberRecognitionModal({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#121315] text-xs font-medium">
                 <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  className="w-2.5 h-2.5 rounded-full shrink-0 ring-1 ring-black/15"
                   style={{ backgroundColor: team.accent }}
                   aria-hidden="true"
                 />
-                <span>{team.name}</span>
+                <span>{team.name} · {team.colorName}</span>
               </span>
               <span className="px-3 py-1 rounded-full bg-white/12 text-[#FFD100] text-xs font-medium tabular-nums">
                 Roster #{String(member.rosterNumber).padStart(2, '0')} of {team.memberCount}

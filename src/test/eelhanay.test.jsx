@@ -31,11 +31,11 @@ vi.mock('../context/useAuth', () => ({
 
 describe('EElhanay roster data and lookup helpers', () => {
   it('contains all 4 official teams with exact roster counts totaling 202 unique entries', () => {
-    expect(EELHANAY_TEAMS.map((t) => [t.name, t.portrayalLabel, t.memberCount])).toEqual([
-      ['TEAM BELA', 'Rodchael as Bela', 51],
-      ['TEAM JEO', 'Ivan as Jeo', 50],
-      ['TEAM RAHEEL', 'Justine as Raheel', 50],
-      ['TEAM GEHLEE', 'Jay as Gehlee', 51],
+    expect(EELHANAY_TEAMS.map((t) => [t.name, t.portrayalLabel, t.colorName, t.memberCount])).toEqual([
+      ['TEAM BELA', 'Rodchael as Bela', 'Green', 51],
+      ['TEAM JEO', 'Ivan as Jeo', 'Black', 50],
+      ['TEAM RAHEEL', 'Justine as Raheel', 'Blue', 50],
+      ['TEAM GEHLEE', 'Jay as Gehlee', 'Pink', 51],
     ])
     expect(EELHANAY_STATS.teamCount).toBe(4)
     expect(EELHANAY_STATS.totalRosterEntries).toBe(202)

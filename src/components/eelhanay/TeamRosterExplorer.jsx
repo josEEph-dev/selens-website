@@ -107,22 +107,27 @@ export default function TeamRosterExplorer({
                 <span>All teams</span>
                 <span className="ml-1.5 opacity-75 tabular-nums">({EELHANAY_STATS.totalRosterEntries})</span>
               </button>
-              {EELHANAY_TEAMS.map((team) => (
-                <button
-                  key={team.id}
-                  type="button"
-                  aria-pressed={selectedTeamId === team.id}
-                  onClick={() => onTeamChange(team.id)}
-                  className="selens-chip !border !border-[#cdd0d4] gap-2"
-                >
-                  <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
-                    style={{ backgroundColor: team.accent }}
-                    aria-hidden="true"
-                  />
-                  <span>{team.displayName} ({team.leader})</span>
-                </button>
-              ))}
+              {EELHANAY_TEAMS.map((team) => {
+                const isActive = selectedTeamId === team.id
+                return (
+                  <button
+                    key={team.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => onTeamChange(team.id)}
+                    className="selens-chip !border !border-[#cdd0d4] gap-2"
+                  >
+                    <span
+                      className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                        isActive ? 'ring-1 ring-white/80' : 'ring-1 ring-black/15'
+                      }`}
+                      style={{ backgroundColor: team.accent }}
+                      aria-hidden="true"
+                    />
+                    <span>{team.displayName} ({team.leader})</span>
+                  </button>
+                )
+              })}
             </div>
           </div>
         </div>
@@ -138,7 +143,8 @@ export default function TeamRosterExplorer({
                   type="button"
                   onClick={() => onTeamChange(isSelected ? 'all' : team.id)}
                   aria-pressed={isSelected}
-                  className={`text-left rounded-[16px] p-4 border transition-colors cursor-pointer space-y-2.5 ${
+                  style={{ borderTopColor: team.accent }}
+                  className={`text-left rounded-[16px] p-4 border border-t-4 transition-colors cursor-pointer space-y-2.5 ${
                     isSelected
                       ? 'bg-[#121315] border-[#121315] text-white'
                       : 'bg-[#e7e8ea]/65 border-transparent hover:border-[#121315]/30 text-[#121315]'
@@ -146,10 +152,12 @@ export default function TeamRosterExplorer({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="w-3 h-3 rounded-full shrink-0"
-                      style={{ backgroundColor: team.accent }}
-                      aria-hidden="true"
-                    />
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${team.badgeClass} ${
+                        isSelected && team.colorName === 'Black' ? 'ring-1 ring-white/40' : ''
+                      }`}
+                    >
+                      <span>{team.colorName}</span>
+                    </span>
                     <span
                       className={`text-xs font-medium tabular-nums ${
                         isSelected ? 'text-[#FFD100]' : 'text-[#4d5158]'
@@ -210,7 +218,8 @@ export default function TeamRosterExplorer({
             <section
               key={team.id}
               aria-labelledby={`team-heading-${team.id}`}
-              className="m-panel-light overflow-hidden"
+              style={{ borderTopColor: team.accent }}
+              className="m-panel-light overflow-hidden border-t-4"
             >
               <header className="px-5 sm:px-8 py-5 border-b border-[#cdd0d4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3.5 min-w-0">
@@ -232,7 +241,12 @@ export default function TeamRosterExplorer({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-medium ${team.badgeClass}`}
+                  >
+                    {team.colorName} team
+                  </span>
                   <span className="px-3 py-1 rounded-full bg-[#e7e8ea] text-[#121315] text-xs font-medium tabular-nums">
                     {query.trim()
                       ? `${team.visibleMembers.length} of ${team.memberCount} shown`

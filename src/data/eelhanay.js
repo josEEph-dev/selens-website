@@ -59,9 +59,10 @@ const RAW_TEAMS = [
     persona: 'Bela',
     leader: 'Rodchael',
     portrayalLabel: 'Rodchael as Bela',
-    accent: '#FFD100',
-    accentInk: '#121315',
-    badgeClass: 'bg-[#FFD100] text-[#121315]',
+    colorName: 'Green',
+    accent: '#16A34A',
+    accentInk: '#FFFFFF',
+    badgeClass: 'bg-[#16A34A] text-white',
     rawMembers: [
       'Louie Daniel T. Llamera',
       'Cian Carlo Villamor',
@@ -123,9 +124,10 @@ const RAW_TEAMS = [
     persona: 'Jeo',
     leader: 'Ivan',
     portrayalLabel: 'Ivan as Jeo',
-    accent: '#2563EB',
+    colorName: 'Black',
+    accent: '#121315',
     accentInk: '#FFFFFF',
-    badgeClass: 'bg-[#2563EB] text-white',
+    badgeClass: 'bg-[#121315] text-white',
     rawMembers: [
       'Brent Ezekiel J. Magsano',
       'Charles Ivan Estrella',
@@ -186,9 +188,10 @@ const RAW_TEAMS = [
     persona: 'Raheel',
     leader: 'Justine',
     portrayalLabel: 'Justine as Raheel',
-    accent: '#0F766E',
+    colorName: 'Blue',
+    accent: '#2563EB',
     accentInk: '#FFFFFF',
-    badgeClass: 'bg-[#0F766E] text-white',
+    badgeClass: 'bg-[#2563EB] text-white',
     rawMembers: [
       'Froilan Jose T. Ausa',
       'Menardo C. Ramos',
@@ -249,9 +252,10 @@ const RAW_TEAMS = [
     persona: 'Gehlee',
     leader: 'Jay',
     portrayalLabel: 'Jay as Gehlee',
-    accent: '#C2410C',
+    colorName: 'Pink',
+    accent: '#EC4899',
     accentInk: '#FFFFFF',
-    badgeClass: 'bg-[#C2410C] text-white',
+    badgeClass: 'bg-[#EC4899] text-white',
     rawMembers: [
       'Jovan Dave M. Sionosa',
       'Jonathan Buyser Cabansay',
@@ -410,7 +414,7 @@ export const EELHANAY_TEAMS = RAW_TEAMS.map((team) => {
   const members = team.rawMembers.map((rawName, index) => {
     const displayName = formatMemberName(rawName)
     const searchKey = normalizeRosterSearch(
-      `${displayName} ${rawName} ${team.name} ${team.displayName} ${team.persona} ${team.leader} ${team.portrayalLabel}`
+      `${displayName} ${rawName} ${team.name} ${team.displayName} ${team.persona} ${team.leader} ${team.portrayalLabel} ${team.colorName}`
     )
     return {
       id: slugifyMemberId(team.id, displayName, index),
@@ -425,7 +429,9 @@ export const EELHANAY_TEAMS = RAW_TEAMS.map((team) => {
       teamPersona: team.persona,
       teamLeader: team.leader,
       teamPortrayalLabel: team.portrayalLabel,
+      teamColorName: team.colorName,
       teamAccent: team.accent,
+      teamBadgeClass: team.badgeClass,
     }
   })
 
@@ -436,6 +442,7 @@ export const EELHANAY_TEAMS = RAW_TEAMS.map((team) => {
     persona: team.persona,
     leader: team.leader,
     portrayalLabel: team.portrayalLabel,
+    colorName: team.colorName,
     accent: team.accent,
     accentInk: team.accentInk,
     badgeClass: team.badgeClass,

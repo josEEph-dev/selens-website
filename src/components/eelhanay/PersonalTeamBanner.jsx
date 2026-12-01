@@ -11,7 +11,10 @@ export default function PersonalTeamBanner({
 
   return (
     <section aria-label="Your team assignment" className="selens-container pt-6 sm:pt-8">
-      <div className="m-panel-light m-shadow p-5 sm:p-7 border-l-4 border-[#FFD100] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div
+        style={{ borderLeftColor: primary.teamAccent }}
+        className="m-panel-light m-shadow p-5 sm:p-7 border-l-4 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+      >
         <div className="space-y-2 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-3 py-1 rounded-full bg-[#121315] text-[#FFD100] text-xs font-medium">
@@ -20,14 +23,9 @@ export default function PersonalTeamBanner({
             {matches.map((match) => (
               <span
                 key={match.id}
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e7e8ea] text-[#121315] text-xs font-medium"
+                className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium ${match.teamBadgeClass}`}
               >
-                <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
-                  style={{ backgroundColor: match.teamAccent }}
-                  aria-hidden="true"
-                />
-                <span>{match.teamName}</span>
+                <span>{match.teamName} · {match.teamColorName}</span>
               </span>
             ))}
           </div>
