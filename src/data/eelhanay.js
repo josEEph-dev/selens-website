@@ -191,6 +191,8 @@ const RAW_TEAMS = [
       'Ayanna Beatrice S. Lacdo-o',
       'Kyla Mae M. Camilo',
       'Cadavido, Alyn Grace S.',
+      'Khent Tabanao',
+      'Oring, Issanica E.',
     ],
   },
   {
@@ -333,9 +335,7 @@ const RAW_TEAMS = [
       'Hans Von L Fortuna',
       'Rhens Cysrel F. Wabe',
       'Gian Paul M. Rivera',
-      'Khent Tabanao',
       'Christine May D. Dela Banda',
-      'Oring, Issanica E.',
     ],
   },
 ]

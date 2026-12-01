@@ -39,9 +39,9 @@ describe('EElhanay roster data and lookup helpers', () => {
   it('contains all 4 official teams with exact roster counts totaling 230 unique entries', () => {
     expect(EELHANAY_TEAMS.map((t) => [t.name, t.portrayalLabel, t.colorName, t.memberCount])).toEqual([
       ['TEAM BELA', 'Rodchael as Bela', 'Green', 58],
-      ['TEAM JEO', 'Ivan as Jeo', 'Black', 55],
+      ['TEAM JEO', 'Ivan as Jeo', 'Black', 57],
       ['TEAM RAHEEL', 'Justine as Raheel', 'Blue', 58],
-      ['TEAM GEHLEE', 'Jay as Gehlee', 'Pink', 59],
+      ['TEAM GEHLEE', 'Jay as Gehlee', 'Pink', 57],
     ])
     expect(EELHANAY_STATS.teamCount).toBe(4)
     expect(EELHANAY_STATS.totalRosterEntries).toBe(230)
