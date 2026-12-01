@@ -4,7 +4,7 @@ export const EELHANAY_EVENT = {
   tagline: 'Sparking Connections and Wiring the EE-Youths Together',
   status: 'ongoing',
   academicYear: '2026-2027',
-  dates: 'December 1–3, 2026',
+  dates: 'December 1-3, 2026',
   mainVenue: 'H-Court, Mindanao State University - General Santos',
   recognitionDate: '3rd day of December, 2026',
   recognitionVenue: 'OSLA Grounds, Mindanao State University - General Santos',
@@ -18,27 +18,27 @@ export const EELHANAY_EVENT = {
     {
       title: 'Teamwork',
       description:
-        'Uniting Electrical Engineering students across year levels into four cross-batch squads that strategize, collaborate, and build lasting connections.',
+        'Four mixed teams across year levels working together through each event.',
     },
     {
       title: 'Competitive spirit',
       description:
-        'Bringing energy, sportsmanship, and healthy departmental rivalry across three full days of events at the H-Court.',
+        'Friendly competition and sportsmanship across three days at the H-Court.',
     },
     {
       title: 'Excellence',
       description:
-        'Celebrating the dedication, grit, and collective achievements of EE-Youths culminating in recognition at the OSLA Grounds.',
+        'Recognizing the effort and achievements of EE students at the OSLA Grounds.',
     },
   ],
   schedule: [
     {
       step: '01',
-      label: 'December 1–3, 2026',
+      label: 'December 1-3, 2026',
       title: 'Main Event Days',
       venue: 'H-Court, MSU - General Santos',
       detail:
-        'Three days of squad-based competitions, departmental fellowship, and EE-Youth team challenges.',
+        'Three days of team games, tasks, and activities for Electrical Engineering students.',
     },
     {
       step: '02',
@@ -46,7 +46,7 @@ export const EELHANAY_EVENT = {
       title: 'Culmination & Recognition',
       venue: 'OSLA Grounds, MSU - General Santos',
       detail:
-        'Formal recognition honoring teamwork, competitive spirit, and excellence across all participating squads.',
+        'Awarding and recognition for participating teams and members.',
     },
   ],
 }

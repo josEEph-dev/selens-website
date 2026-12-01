@@ -19,7 +19,7 @@ export default function LockedRosterTeaser({ nextPath = '/portal/eelhanay', onRe
             Teams &amp; official rosters.
           </h2>
           <p className="m-text text-[#4d5158]">
-            Preview the four official EElhanay squads below. Create a SELENS Student Portal account to unlock full member rosters and find your team.
+            Preview the four EElhanay teams below. Sign in or create a SELENS Student Portal account to view the full member list and find your team.
           </p>
         </div>
         <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121315] text-[#FFD100] text-xs font-medium w-fit">
@@ -28,7 +28,7 @@ export default function LockedRosterTeaser({ nextPath = '/portal/eelhanay', onRe
         </span>
       </div>
 
-      {/* Teaser Squad Cards (Names, Leaders, Official Colors, Counts Only — No Member List) */}
+      {/* Teaser Squad Cards (names, leaders, official colors, and counts only) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {EELHANAY_TEAMS.map((team) => (
           <button
@@ -76,7 +76,7 @@ export default function LockedRosterTeaser({ nextPath = '/portal/eelhanay', onRe
             To fully view or unlock the rosters, kindly create an account.
           </h3>
           <p className="m-text-6 text-[#4d5158]">
-            Sign up with your <strong className="font-medium text-[#121315]">@msugensan.edu.ph</strong> institutional email to automatically match your squad, search teammates, and view your official EElhanay recognition card.
+            Sign up with your <strong className="font-medium text-[#121315]">@msugensan.edu.ph</strong> email to check your team, browse teammates, and view your EElhanay recognition card.
           </p>
         </div>
 

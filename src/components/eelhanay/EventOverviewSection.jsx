@@ -18,7 +18,7 @@ export default function EventOverviewSection({
                 What EElhanay is all about.
               </h2>
               <p className="m-text text-[#4d5158] max-w-prose">
-                Rooted in the spirit of <strong className="font-medium text-[#121315]">Ilhanay</strong> — getting to know one another — EElhanay brings Electrical Engineering students at Mindanao State University – General Santos together into four mixed squads for three days of team challenges, camaraderie, and departmental pride.
+                EElhanay brings Electrical Engineering students at Mindanao State University - General Santos together into four teams for three days of games, tasks, and getting to know one another.
               </p>
             </div>
 
@@ -128,8 +128,8 @@ export default function EventOverviewSection({
           <div className="pt-5 border-t border-white/14 space-y-3">
             <p className="m-text-6 text-[#a2a7ae]">
               {isLocked
-                ? 'Create a SELENS Student Portal account or sign in to unlock all 4 team rosters and preview your personalized squad recognition card.'
-                : 'Select any participant from the team rosters below to open their personalized squad card and shareable link.'}
+                ? 'Create a SELENS Student Portal account or sign in to view the full team rosters and your participant card.'
+                : 'Select any name from the team list below to view their participant card and copy a direct link.'}
             </p>
             {isLocked && onRequestUnlock ? (
               <button

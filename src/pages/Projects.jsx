@@ -135,8 +135,8 @@ export default function Projects() {
                 <span>Public overview teaser</span>
               </div>
               <p className="m-text-6 text-[#4d5158]">
-                To fully view project details, rosters, and live student apps, kindly create a SELENS Student Portal account with your{' '}
-                <strong className="font-medium text-[#121315]">@msugensan.edu.ph</strong> email or sign in.
+                Create a SELENS Student Portal account with your{' '}
+                <strong className="font-medium text-[#121315]">@msugensan.edu.ph</strong> email, or sign in, to view full project details, rosters, and student apps.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">

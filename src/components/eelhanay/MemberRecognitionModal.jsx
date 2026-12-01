@@ -85,7 +85,7 @@ export default function MemberRecognitionModal({
                 className="w-7 h-7 object-contain"
               />
               <span className="m-text-6 text-[#a2a7ae] pl-1">
-                SELENS · MSU–General Santos
+                SELENS · MSU-General Santos
               </span>
             </div>
 
@@ -148,7 +148,7 @@ export default function MemberRecognitionModal({
                 <span>Event dates &amp; venue</span>
               </dt>
               <dd className="text-[#121315] font-medium">
-                {EELHANAY_EVENT.dates} · H-Court, MSU–General Santos
+                {EELHANAY_EVENT.dates} · H-Court, MSU-General Santos
               </dd>
             </div>
             <div className="rounded-[16px] border border-[#cdd0d4] p-4 space-y-1">
@@ -157,7 +157,7 @@ export default function MemberRecognitionModal({
                 <span>Recognition venue</span>
               </dt>
               <dd className="text-[#121315] font-medium">
-                December 3, 2026 · OSLA Grounds, MSU–General Santos
+                December 3, 2026 · OSLA Grounds, MSU-General Santos
               </dd>
             </div>
           </dl>

@@ -81,8 +81,8 @@ export default function AccountRequiredModal({
         {/* Body */}
         <div className="p-6 sm:p-7 space-y-5">
           <p className="m-text text-[#4d5158]">
-            You are currently viewing the public overview teaser. Create a SELENS Student Portal account using your official{' '}
-            <strong className="font-medium text-[#121315]">@msugensan.edu.ph</strong> email — or sign in if you already have one — to unlock full project details, rosters, and apps.
+            You are viewing the public overview. Create a SELENS Student Portal account using your{' '}
+            <strong className="font-medium text-[#121315]">@msugensan.edu.ph</strong> email, or sign in if you already have one, to view full project details, rosters, and apps.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
