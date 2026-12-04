@@ -1,8 +1,13 @@
 import { Link } from 'react-router-dom'
-import { Calendar, MapPin, Users, Award, ArrowLeft, Search, Lock } from 'lucide-react'
+import { Calendar, MapPin, Users, Award, ArrowLeft, Search, Lock, Trophy } from 'lucide-react'
 import { EELHANAY_EVENT, EELHANAY_STATS } from '../../data/eelhanay'
 
-export default function EelhanayHero({ fromPortal = false, isLocked = false, onJumpToSearch }) {
+export default function EelhanayHero({
+  fromPortal = false,
+  isLocked = false,
+  resultsPath = '/portal/eelhanay/results',
+  onJumpToSearch,
+}) {
   const crumbs = fromPortal
     ? [
         { label: 'Home', href: '/' },
@@ -87,6 +92,12 @@ export default function EelhanayHero({ fromPortal = false, isLocked = false, onJ
                     )}
                   </span>
                 </button>
+                <Link to={resultsPath} className="m-btn-2 m-btn-2--dark">
+                  <span className="m-btn-2__label">
+                    <Trophy className="w-4 h-4" aria-hidden="true" />
+                    <span>Event results</span>
+                  </span>
+                </Link>
                 <Link
                   to={fromPortal ? '/portal' : '/projects'}
                   className="selens-btn-secondary"

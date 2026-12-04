@@ -68,6 +68,11 @@ export default function Eelhanay() {
 
   const fromPortal =
     location.pathname.startsWith('/portal') || Boolean(user)
+  const resultsPath = location.pathname.startsWith('/projects/')
+    ? '/projects/eelhanay/results'
+    : location.pathname.startsWith('/eelhanay')
+      ? '/eelhanay/results'
+      : '/portal/eelhanay/results'
 
   const updateParams = (mutate) => {
     const next = new URLSearchParams(searchParams)
@@ -145,6 +150,7 @@ export default function Eelhanay() {
       <EelhanayHero
         fromPortal={fromPortal}
         isLocked={isLocked}
+        resultsPath={resultsPath}
         onJumpToSearch={handleJumpToSearch}
       />
 
