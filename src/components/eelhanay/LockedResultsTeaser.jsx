@@ -24,7 +24,7 @@ export default function LockedResultsTeaser({
           <div className="inline-flex items-center gap-2 text-xs font-medium text-[#121315]">
             <Lock className="w-4 h-4 text-[#121315]" aria-hidden="true" />
             <span>
-              {EELHANAY_RESULTS_SUMMARY.finalizedEvents} of {EELHANAY_RESULTS_SUMMARY.totalEvents} events finalized ({EELHANAY_SCOREBOARD_META.asOf})
+              All {EELHANAY_RESULTS_SUMMARY.totalEvents} events finalized ({EELHANAY_SCOREBOARD_META.asOf})
             </span>
           </div>
           <h2 id="eelhanay-locked-results-heading" className="m-text-5 text-[#121315]">
@@ -72,15 +72,9 @@ export default function LockedResultsTeaser({
             >
               <div className="min-w-0">
                 <p className="m-text-4 text-[#121315] truncate">{event.name}</p>
-                <p className="text-xs text-[#4d5158]">
-                  {event.isFinal ? 'Final result posted' : 'Pending'}
-                </p>
+                <p className="text-xs text-[#4d5158]">Final result posted</p>
               </div>
-              {event.isFinal ? (
-                <Trophy className="w-4 h-4 text-[#4d5158] shrink-0" aria-hidden="true" />
-              ) : (
-                <Lock className="w-4 h-4 text-[#4d5158] shrink-0" aria-hidden="true" />
-              )}
+              <Trophy className="w-4 h-4 text-[#4d5158] shrink-0" aria-hidden="true" />
             </button>
           ))}
         </div>

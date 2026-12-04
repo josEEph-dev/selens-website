@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Trophy, Clock } from 'lucide-react'
+import { Trophy } from 'lucide-react'
 import {
   EELHANAY_RESULTS_SUMMARY,
   EELHANAY_SCOREBOARD_EVENTS,
@@ -10,8 +10,6 @@ import {
 
 const EVENT_FILTERS = [
   { id: 'all', label: 'All events', count: EELHANAY_RESULTS_SUMMARY.totalEvents },
-  { id: 'final', label: 'Final', count: EELHANAY_RESULTS_SUMMARY.finalizedEvents },
-  { id: 'pending', label: 'Pending', count: EELHANAY_RESULTS_SUMMARY.pendingEvents },
   { id: 'major', label: 'Major', count: EELHANAY_RESULTS_SUMMARY.majorEvents },
   { id: 'minor', label: 'Minor', count: EELHANAY_RESULTS_SUMMARY.minorEvents },
 ]
@@ -69,8 +67,6 @@ export default function EventPlacementsBoard({
 }) {
   const filteredEvents = useMemo(() => {
     return EELHANAY_SCOREBOARD_EVENTS.filter((event) => {
-      if (eventFilter === 'final') return event.isFinal
-      if (eventFilter === 'pending') return event.isPending
       if (eventFilter === 'major') return event.tier === 'major'
       if (eventFilter === 'minor') return event.tier === 'minor'
       return true
@@ -105,7 +101,7 @@ export default function EventPlacementsBoard({
       <div className="m-surface space-y-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div className="lg:col-span-6 space-y-1.5">
-            <span className="m-field__label block">Filter by event status or tier</span>
+            <span className="m-field__label block">Filter by event tier</span>
             <div className="selens-chip-row" role="group" aria-label="Filter events">
               {EVENT_FILTERS.map((filter) => (
                 <button
@@ -360,49 +356,42 @@ export default function EventPlacementsBoard({
                   </div>
                 </header>
 
-                {event.isPending ? (
-                  <div className="flex items-center gap-2 text-xs text-[#4d5158] py-1">
-                    <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>No scores posted yet for this event.</span>
-                  </div>
-                ) : (
-                  <ol className="space-y-2">
-                    {event.rankedEntries.map((entry) => {
-                      const isChampion = entry.placement.key === 'champion'
-                      const placementLabel = entry.isTied
-                        ? `${entry.placement.shortLabel} (tie)`
-                        : entry.placement.shortLabel
-                      return (
-                        <li
-                          key={entry.teamId}
-                          className={`rounded-[14px] px-3.5 py-2.5 flex items-center justify-between gap-3 ${
-                            isChampion ? 'bg-[#FFD100]/22' : 'bg-[#e7e8ea]/55'
-                          }`}
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <span
-                              className="w-2.5 h-2.5 rounded-full shrink-0 ring-1 ring-black/15"
-                              style={{ backgroundColor: entry.teamAccent }}
-                              aria-hidden="true"
-                            />
-                            <span className="m-text-4 text-[#121315] truncate">
-                              {entry.teamDisplayName}
+                <ol className="space-y-2">
+                  {event.rankedEntries.map((entry) => {
+                    const isChampion = entry.placement.key === 'champion'
+                    const placementLabel = entry.isTied
+                      ? `${entry.placement.shortLabel} (tie)`
+                      : entry.placement.shortLabel
+                    return (
+                      <li
+                        key={entry.teamId}
+                        className={`rounded-[14px] px-3.5 py-2.5 flex items-center justify-between gap-3 ${
+                          isChampion ? 'bg-[#FFD100]/22' : 'bg-[#e7e8ea]/55'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0 ring-1 ring-black/15"
+                            style={{ backgroundColor: entry.teamAccent }}
+                            aria-hidden="true"
+                          />
+                          <span className="m-text-4 text-[#121315] truncate">
+                            {entry.teamDisplayName}
+                          </span>
+                          {userTeamIds.has(entry.teamId) && (
+                            <span className="px-2 py-0.5 rounded-full bg-[#121315] text-[#FFD100] text-[10px] font-medium shrink-0">
+                              You
                             </span>
-                            {userTeamIds.has(entry.teamId) && (
-                              <span className="px-2 py-0.5 rounded-full bg-[#121315] text-[#FFD100] text-[10px] font-medium shrink-0">
-                                You
-                              </span>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-2 shrink-0 text-xs">
-                            <span className="font-medium text-[#121315]">{placementLabel}</span>
-                            <span className="text-[#4d5158] tabular-nums">{entry.points} pts</span>
-                          </div>
-                        </li>
-                      )
-                    })}
-                  </ol>
-                )}
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0 text-xs">
+                          <span className="font-medium text-[#121315]">{placementLabel}</span>
+                          <span className="text-[#4d5158] tabular-nums">{entry.points} pts</span>
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ol>
               </article>
             ))}
           </div>

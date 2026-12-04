@@ -114,7 +114,7 @@ export default function ResultsStandings({
                           : 'text-[#4d5158]'
                     }`}
                   >
-                    {isLeader ? 'Leading' : `${team.pointsBehindLeader} pts behind`}
+                    {isLeader ? 'Overall Champion' : `${team.pointsBehindLeader} pts behind`}
                   </span>
                 </div>
               </div>

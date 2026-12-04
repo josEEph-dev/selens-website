@@ -18,7 +18,7 @@ export const EELHANAY_SCOREBOARD_META = {
   title: 'Master Scoreboard',
   subtitle: 'Society of Electrical Engineering Students',
   eventLabel: 'EELHANAY 2026',
-  asOf: 'As of 9:41 PM, December 01, 2026',
+  asOf: 'Final tally, 8:55 PM, December 3, 2026',
 }
 
 // Team column order matching the official Master Scoreboard sheet
@@ -105,32 +105,6 @@ const RAW_SCOREBOARD_EVENTS = [
     },
   },
   {
-    id: 'bahay-kubo',
-    name: 'Bahay Kubo',
-    category: 'Recreational Event',
-    tier: 'pending',
-    status: 'PENDING',
-    scores: {
-      'bela-rodchael': 0,
-      'jeo-ivan': 0,
-      'raheel-justine': 0,
-      'gehlee-jay': 0,
-    },
-  },
-  {
-    id: 'meter-meter',
-    name: 'Meter-Meter',
-    category: 'Recreational Event',
-    tier: 'pending',
-    status: 'PENDING',
-    scores: {
-      'bela-rodchael': 0,
-      'jeo-ivan': 0,
-      'raheel-justine': 0,
-      'gehlee-jay': 0,
-    },
-  },
-  {
     id: 'pinata',
     name: 'Pinata',
     category: 'Recreational Event',
@@ -154,19 +128,6 @@ const RAW_SCOREBOARD_EVENTS = [
       'jeo-ivan': 20,
       'raheel-justine': 5,
       'gehlee-jay': 8,
-    },
-  },
-  {
-    id: 'dr-quack-quack',
-    name: 'Dr. Quack-quack',
-    category: 'Recreational Event',
-    tier: 'pending',
-    status: 'PENDING',
-    scores: {
-      'bela-rodchael': 0,
-      'jeo-ivan': 0,
-      'raheel-justine': 0,
-      'gehlee-jay': 0,
     },
   },
   {
@@ -341,8 +302,9 @@ export const EELHANAY_RESULTS_SUMMARY = {
 }
 
 export function formatOrdinalRank(rank) {
-  if (rank === 1) return '1st'
-  if (rank === 2) return '2nd'
-  if (rank === 3) return '3rd'
-  return `${rank}th`
+  if (rank === 1) return 'Champion'
+  if (rank === 2) return '1st Place'
+  if (rank === 3) return '2nd Place'
+  if (rank === 4) return '3rd Place'
+  return `${rank}th Place`
 }

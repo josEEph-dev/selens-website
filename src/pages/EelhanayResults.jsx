@@ -21,7 +21,7 @@ const VALID_TEAM_IDS = new Set(EELHANAY_TEAMS.map((t) => t.id))
 const LEGACY_TEAM_ID_ALIASES = {
   'bela-xeah': 'bela-rodchael',
 }
-const VALID_FILTERS = new Set(['all', 'final', 'pending', 'major', 'minor'])
+const VALID_FILTERS = new Set(['all', 'major', 'minor'])
 
 export default function EelhanayResults() {
   const location = useLocation()
@@ -211,7 +211,7 @@ export default function EelhanayResults() {
                     <div className="min-w-0">
                       <dt className="text-[#a2a7ae]">Events finalized</dt>
                       <dd className="text-white font-medium mt-0.5 tabular-nums">
-                        {EELHANAY_RESULTS_SUMMARY.finalizedEvents} of {EELHANAY_RESULTS_SUMMARY.totalEvents} events ({EELHANAY_RESULTS_SUMMARY.pendingEvents} pending)
+                        All {EELHANAY_RESULTS_SUMMARY.totalEvents} events finalized ({EELHANAY_RESULTS_SUMMARY.majorEvents} major, {EELHANAY_RESULTS_SUMMARY.minorEvents} minor)
                       </dd>
                     </div>
                   </div>

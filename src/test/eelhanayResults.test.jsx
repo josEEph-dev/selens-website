@@ -36,9 +36,9 @@ const SIGNED_OUT_AUTH = {
 describe('EElhanay Master Scoreboard calculations', () => {
   it('computes exact overall points and ranks matching the official scoreboard sheet', () => {
     expect(EELHANAY_RESULTS_SUMMARY).toEqual({
-      totalEvents: 11,
+      totalEvents: 8,
       finalizedEvents: 8,
-      pendingEvents: 3,
+      pendingEvents: 0,
       majorEvents: 4,
       minorEvents: 4,
     })
@@ -66,7 +66,7 @@ describe('EElhanay Master Scoreboard calculations', () => {
     })
   })
 
-  it('detects tied placements on Pinoy Henyo and marks pending events cleanly', () => {
+  it('detects tied placements on Pinoy Henyo and keeps all 8 events finalized', () => {
     const pinoyHenyo = EELHANAY_SCOREBOARD_EVENTS.find((e) => e.id === 'pinoy-henyo')
     expect(pinoyHenyo.byTeamId['raheel-justine'].placement.shortLabel).toBe('Champion')
     expect(pinoyHenyo.byTeamId['bela-rodchael'].placement.shortLabel).toBe('1st')
@@ -76,9 +76,7 @@ describe('EElhanay Master Scoreboard calculations', () => {
     expect(pinoyHenyo.byTeamId['gehlee-jay'].placement.shortLabel).toBe('2nd')
     expect(pinoyHenyo.byTeamId['gehlee-jay'].isTied).toBe(false)
 
-    const bahayKubo = EELHANAY_SCOREBOARD_EVENTS.find((e) => e.id === 'bahay-kubo')
-    expect(bahayKubo.isPending).toBe(true)
-    expect(bahayKubo.byTeamId['bela-rodchael'].placement.shortLabel).toBe('Pending')
+    expect(EELHANAY_SCOREBOARD_EVENTS.every((e) => e.isFinal)).toBe(true)
   })
 })
 
@@ -131,15 +129,15 @@ describe('EelhanayResults page UI', () => {
     scrollToSpy.mockClear()
 
     expect(screen.getByRole('heading', { level: 1, name: /EElhanay Results/i })).toBeInTheDocument()
-    expect(screen.getAllByText(/As of 9:41 PM, December 01, 2026/i).length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText(/Final tally, 8:55 PM, December 3, 2026/i).length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText('Your team')).toBeInTheDocument()
     expect(screen.getAllByText('119').length).toBeGreaterThanOrEqual(1)
 
-    // Filter to Pending events
+    // Filter to Minor events
     const eventFilterGroup = screen.getByRole('group', { name: /Filter events/i })
-    fireEvent.click(within(eventFilterGroup).getByText('Pending'))
+    fireEvent.click(within(eventFilterGroup).getByText('Minor'))
     expect(scrollToSpy).not.toHaveBeenCalled()
-    expect(screen.getAllByText('Bahay Kubo').length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText('Chinese Garter').length).toBeGreaterThanOrEqual(1)
     expect(screen.queryByText('Fun Run')).not.toBeInTheDocument()
 
     // Reset to All events and focus on Team Bela
